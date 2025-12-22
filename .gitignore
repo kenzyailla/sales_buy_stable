@@ -1,0 +1,7 @@
+﻿*.msi
+*.exe
+CRRuntime_*
+Crystal Reports for .NET Framework*
+DotNetFX*
+NDP*.exe
+Setup*/

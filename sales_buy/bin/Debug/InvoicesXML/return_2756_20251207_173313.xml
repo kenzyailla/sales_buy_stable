@@ -1,0 +1,183 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Invoice xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">
+  <cbc:ProfileID>reporting:1.0</cbc:ProfileID>
+  <cbc:ID>EIN00239</cbc:ID>
+  <cbc:UUID>a650cd7f-9fb2-4d73-a8d1-6cad7c2b58d7</cbc:UUID>
+  <cbc:IssueDate>2025-11-23</cbc:IssueDate>
+  <cbc:InvoiceTypeCode name="011">381</cbc:InvoiceTypeCode>
+  <cbc:Note>Return invoice</cbc:Note>
+  <cac:BillingReference>
+    <cac:InvoiceDocumentReference>
+      <cbc:ID></cbc:ID>
+      <cbc:UUID></cbc:UUID>
+      <cbc:DocumentDescription>0.000</cbc:DocumentDescription>
+    </cac:InvoiceDocumentReference>
+  </cac:BillingReference>
+  <cbc:DocumentCurrencyCode>JOD</cbc:DocumentCurrencyCode>
+  <cbc:TaxCurrencyCode>JOD</cbc:TaxCurrencyCode>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cac:PostalAddress>
+        <cbc:StreetName>شارع الملك حسين</cbc:StreetName>
+        <cbc:CityName>عمان</cbc:CityName>
+        <cbc:CountrySubentity>العاصمة</cbc:CountrySubentity>
+        <cac:Country>
+          <cbc:IdentificationCode>JO</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyTaxScheme>
+        <cbc:CompanyID>1160788</cbc:CompanyID>
+        <cac:TaxScheme>
+          <cbc:ID>VAT</cbc:ID>
+        </cac:TaxScheme>
+      </cac:PartyTaxScheme>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>مؤسسة يزن للتجهيزات العلمية</cbc:RegistrationName>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cac:PartyIdentification>
+        <cbc:ID schemeID="TN"></cbc:ID>
+      </cac:PartyIdentification>
+      <cac:PostalAddress>
+        <cbc:PostalZone>11181</cbc:PostalZone>
+        <cbc:CountrySubentityCode>العاصمة</cbc:CountrySubentityCode>
+        <cac:Country>
+          <cbc:IdentificationCode>JO</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>مديرية الخدمات الطبية الملكية</cbc:RegistrationName>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:PaymentMeans>
+    <cbc:PaymentMeansCode listID="UN/ECE 4461">10</cbc:PaymentMeansCode>
+  </cac:PaymentMeans>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="JO">0.000</cbc:TaxAmount>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="JO">8926.511</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="JO">0.000</cbc:TaxAmount>
+      <cac:TaxCategory>
+        <cbc:ID schemeAgencyID="6" schemeID="UN/ECE 5305">E</cbc:ID>
+        <cbc:Percent>0</cbc:Percent>
+        <cac:TaxScheme>
+          <cbc:ID>VAT</cbc:ID>
+        </cac:TaxScheme>
+      </cac:TaxCategory>
+    </cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:TaxExclusiveAmount currencyID="JO">8926.511</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="JO">8926.511</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="JO">8926.511</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="PCE">127</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="JO">3318.764</cbc:LineExtensionAmount>
+    <cac:AllowanceCharge>
+      <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+      <cbc:AllowanceChargeReason>DISCOUNT</cbc:AllowanceChargeReason>
+      <cbc:Amount currencyID="JO">110.236</cbc:Amount>
+      <cbc:BaseAmount currencyID="JO">3429.000</cbc:BaseAmount>
+    </cac:AllowanceCharge>
+    <cac:Item>
+      <cbc:Description>Emulsifying wax BP</cbc:Description>
+      <cbc:Name>Emulsifying wax BP</cbc:Name>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="JO">27.000</cbc:PriceAmount>
+    </cac:Price>
+    <cac:ItemPriceExtension>
+      <cbc:Amount currencyID="JO">3318.764</cbc:Amount>
+    </cac:ItemPriceExtension>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>2</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="PCE">67</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="JO">536.000</cbc:LineExtensionAmount>
+    <cac:AllowanceCharge>
+      <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+      <cbc:AllowanceChargeReason>DISCOUNT</cbc:AllowanceChargeReason>
+      <cbc:Amount currencyID="JO">0.000</cbc:Amount>
+      <cbc:BaseAmount currencyID="JO">536.000</cbc:BaseAmount>
+    </cac:AllowanceCharge>
+    <cac:Item>
+      <cbc:Description>Paraffin Oil Liquid BP</cbc:Description>
+      <cbc:Name>Paraffin Oil Liquid BP</cbc:Name>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="JO">8.000</cbc:PriceAmount>
+    </cac:Price>
+    <cac:ItemPriceExtension>
+      <cbc:Amount currencyID="JO">536.000</cbc:Amount>
+    </cac:ItemPriceExtension>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>3</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="PCE">127</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="JO">842.264</cbc:LineExtensionAmount>
+    <cac:AllowanceCharge>
+      <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+      <cbc:AllowanceChargeReason>DISCOUNT</cbc:AllowanceChargeReason>
+      <cbc:Amount currencyID="JO">110.236</cbc:Amount>
+      <cbc:BaseAmount currencyID="JO">952.500</cbc:BaseAmount>
+    </cac:AllowanceCharge>
+    <cac:Item>
+      <cbc:Description>Glycerin Pure BP</cbc:Description>
+      <cbc:Name>Glycerin Pure BP</cbc:Name>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="JO">7.500</cbc:PriceAmount>
+    </cac:Price>
+    <cac:ItemPriceExtension>
+      <cbc:Amount currencyID="JO">842.264</cbc:Amount>
+    </cac:ItemPriceExtension>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>4</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="PCE">9</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="JO">90.000</cbc:LineExtensionAmount>
+    <cac:AllowanceCharge>
+      <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+      <cbc:AllowanceChargeReason>DISCOUNT</cbc:AllowanceChargeReason>
+      <cbc:Amount currencyID="JO">0.000</cbc:Amount>
+      <cbc:BaseAmount currencyID="JO">90.000</cbc:BaseAmount>
+    </cac:AllowanceCharge>
+    <cac:Item>
+      <cbc:Description>Salicylic Acid BP</cbc:Description>
+      <cbc:Name>Salicylic Acid BP</cbc:Name>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="JO">10.000</cbc:PriceAmount>
+    </cac:Price>
+    <cac:ItemPriceExtension>
+      <cbc:Amount currencyID="JO">90.000</cbc:Amount>
+    </cac:ItemPriceExtension>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>5</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="PCE">85</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="JO">4139.483</cbc:LineExtensionAmount>
+    <cac:AllowanceCharge>
+      <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+      <cbc:AllowanceChargeReason>DISCOUNT</cbc:AllowanceChargeReason>
+      <cbc:Amount currencyID="JO">110.517</cbc:Amount>
+      <cbc:BaseAmount currencyID="JO">4250.000</cbc:BaseAmount>
+    </cac:AllowanceCharge>
+    <cac:Item>
+      <cbc:Description>White Soft Paraffin</cbc:Description>
+      <cbc:Name>White Soft Paraffin</cbc:Name>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="JO">50.000</cbc:PriceAmount>
+    </cac:Price>
+    <cac:ItemPriceExtension>
+      <cbc:Amount currencyID="JO">4139.483</cbc:Amount>
+    </cac:ItemPriceExtension>
+  </cac:InvoiceLine>
+</Invoice>

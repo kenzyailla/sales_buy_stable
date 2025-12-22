@@ -1,0 +1,323 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--<configuration>
+  <configSections>
+    <sectionGroup name="applicationSettings" type="System.Configuration.ApplicationSettingsGroup, System">
+      <section name="DevExpress.LookAndFeel.Design.AppSettings" type="System.Configuration.ClientSettingsSection, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" />
+    </sectionGroup>
+    <sectionGroup name="userSettings" type="System.Configuration.UserSettingsGroup, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+      <section name="sales_buy.Properties.Settings" type="System.Configuration.ClientSettingsSection, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" allowExeDefinition="MachineToLocalUser" requirePermission="false" />
+    </sectionGroup>
+  </configSections>
+
+  <connectionStrings />
+  <applicationSettings>
+    <DevExpress.LookAndFeel.Design.AppSettings>
+      <setting name="DPIAwarenessMode" serializeAs="String">
+        <value>System</value>
+      </setting>
+      <setting name="RegisterBonusSkins" serializeAs="String">
+        <value>True</value>
+      </setting>
+    </DevExpress.LookAndFeel.Design.AppSettings>
+  </applicationSettings>
+
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.6.1" />
+  </startup>
+
+  <userSettings>
+    <sales_buy.Properties.Settings>
+      <setting name="ItemQty" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="ItemBuyPriceTax" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="ItemDiscount" serializeAs="String">
+        <value>0</value>
+      </setting>
+      <setting name="ItemUnit" serializeAs="String">
+        <value>Kg</value>
+      </setting>
+      <setting name="Total_Order" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="checkbutton" serializeAs="String">
+        <value>False</value>
+      </setting>
+      <setting name="Pro_ID" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="user_name" serializeAs="String">
+        <value>123</value>
+      </setting>
+      <setting name="ItemSalePriceTax" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="ItemUpdateQty" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="ItemUpdateBuyPriceTax" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="Stock_Id" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="CompanyTaxNumber" serializeAs="String">
+        <value>1160788</value>
+      </setting>
+      <setting name="CompanyName" serializeAs="String">
+        <value>مؤسسة يزن للتجهيزات العلمية</value>
+      </setting>
+      <setting name="CompanyAddress" serializeAs="String">
+        <value>عمان- العبدلي- هاتف 0799812404</value>
+      </setting>
+      <setting name="SellerTaxNumber" serializeAs="String">
+        <value>1160788</value>
+      </setting>
+      <setting name="SellerName" serializeAs="String">
+        <value>مؤسسة يزن للتجهيزات العلمية</value>
+      </setting>
+      <setting name="SellerAddress" serializeAs="String">
+        <value>عمان- العبدلي- هاتف 0799812404</value>
+      </setting>
+      <setting name="Price" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="EInvoice_TaxRateZero" serializeAs="String">
+        <value>0</value>
+      </setting>
+      <setting name="EInvoice_IsEnabled" serializeAs="String">
+        <value>True</value>
+      </setting>
+      <setting name="clientId" serializeAs="String">
+        <value>f927f1a0-6a98-4955-b667-f89de048e4e4</value>
+      </setting>
+      <setting name="secretKey" serializeAs="String">
+        <value>Gj5nS9wyYHRadaVffz5VKB4v4wlVWyPhcJvrTD4NHtNC6UPzvQct7ipnaMX1vztoI6gk7ZEChnZ4SeXiKo+/7eTN3x3gT+OZw2lyj5YDstvR7E6+ANsU0uOg/C6iPe9e4ZnajH5N7if/tB4hVNFlRGJtE3owB6VdiCoDcuiNuJT+L56tuzPSEklI06yNBMlWPvTPnnUrdatSzTpdr5wc2N1i0iy794f9/oEIxqvZgIVtJUHL4W3QX9bX9NJhsPRaXVwMiwMKonClWocqLbjijA==</value>
+      </setting>
+      <setting name="apiUrl" serializeAs="String">
+        <value>https://api.invoicing.efawateercom.jo/api/v1/Invoices/Send</value>
+      </setting>
+      <setting name="incomeSource" serializeAs="String">
+        <value>275570</value>
+      </setting>
+    </sales_buy.Properties.Settings>
+  </userSettings>
+
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="System.Net.Http" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.1.1.3" newVersion="4.1.1.3" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Runtime.CompilerServices.Unsafe" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-6.0.0.0" newVersion="6.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Buffers" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.3.0" newVersion="4.0.3.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Numerics.Vectors" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.1.4.0" newVersion="4.1.4.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.Bcl.AsyncInterfaces" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-9.0.0.3" newVersion="9.0.0.3" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Memory" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.1.2" newVersion="4.0.1.2" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Diagnostics.DiagnosticSource" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-6.0.0.2" newVersion="6.0.0.2" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Text.Json" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-9.0.0.0" newVersion="9.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Security.Cryptography.Cng" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.3.1.0" newVersion="4.3.1.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Text.Encodings.Web" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-9.0.0.0" newVersion="9.0.0.0" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>-->
+<configuration>
+  <configSections>
+    <sectionGroup name="applicationSettings" type="System.Configuration.ApplicationSettingsGroup, System">
+      <section name="DevExpress.LookAndFeel.Design.AppSettings" type="System.Configuration.ClientSettingsSection, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" />
+    </sectionGroup>
+    <sectionGroup name="userSettings" type="System.Configuration.UserSettingsGroup, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+      <section name="sales_buy.Properties.Settings" type="System.Configuration.ClientSettingsSection, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" allowExeDefinition="MachineToLocalUser" requirePermission="false" />
+    </sectionGroup>
+  </configSections>
+
+  <connectionStrings />
+  <applicationSettings>
+    <DevExpress.LookAndFeel.Design.AppSettings>
+      <setting name="DPIAwarenessMode" serializeAs="String">
+        <value>System</value>
+      </setting>
+      <setting name="RegisterBonusSkins" serializeAs="String">
+        <value>True</value>
+      </setting>
+    </DevExpress.LookAndFeel.Design.AppSettings>
+  </applicationSettings>
+
+  <startup>
+    <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.6.1" />
+  </startup>
+
+  <userSettings>
+    <sales_buy.Properties.Settings>
+      <setting name="ItemQty" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="ItemBuyPriceTax" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="ItemDiscount" serializeAs="String">
+        <value>0</value>
+      </setting>
+      <setting name="ItemUnit" serializeAs="String">
+        <value>Kg</value>
+      </setting>
+      <setting name="Total_Order" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="checkbutton" serializeAs="String">
+        <value>False</value>
+      </setting>
+      <setting name="Pro_ID" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="user_name" serializeAs="String">
+        <value>123</value>
+      </setting>
+      <setting name="ItemSalePriceTax" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="ItemUpdateQty" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="ItemUpdateBuyPriceTax" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="Stock_Id" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="Price" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="SellerName" serializeAs="String">
+        <value>مؤسسة يزن للتجهيزات العلمية</value>
+      </setting>
+      <setting name="SellerTaxNumber" serializeAs="String">
+        <value>1160788</value>
+      </setting>
+      <setting name="incomeSource" serializeAs="String">
+        <value>275570</value>
+      </setting>
+      <setting name="clientId" serializeAs="String">
+        <value>9313875e-59ca-446b-9dad-fb84db6a9d03</value>
+      </setting>
+      <setting name="secretKey" serializeAs="String">
+        <value>Gj5nS9wyYHRadaVffz5VKB4v4wlVWyPhcJvrTD4NHtNC6UPzvQct7ipnaMX1vztop+sXgaqfI+uKPyP5dJo2V8bjOTF+9ckviSzmAAyX0G7Pw6l11mn+ar8c/NTXRk5tBNgA0XPlsDFmaLS1IHgRyOP4T605hi+vFULXpW6ErwhYN70FbnxiKlvmhGN0iDZZdnS7e4MV4xEN3Z+ZWIwOsZ8gVKOQomYA2ZgYThZXWZwgb+Ag9dztrMcXYfsHbZZm2tBfMbRxTdO7M/s5Vq3S9w==
+</value>
+      </setting>
+      <setting name="apiUrl" serializeAs="String">
+        <value>https://backend.jofotara.gov.jo/core/invoices/</value>
+      </setting>
+      <setting name="StreetName" serializeAs="String">
+        <value>شارع الملك حسين</value>
+      </setting>
+      <setting name="CityName" serializeAs="String">
+        <value>عمان</value>
+      </setting>
+      <setting name="postalCode" serializeAs="String">
+        <value>11181</value>
+      </setting>
+      <setting name="CountrySubentity" serializeAs="String">
+        <value>العاصمة</value>
+      </setting>
+      <setting name="ProvinceCode" serializeAs="String">
+        <value>JO-AM</value>
+      </setting>
+      <setting name="ItemSalePrice" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="TotalBeforeTax" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="TotalTax" serializeAs="String">
+        <value>1</value>
+      </setting>
+      <setting name="ItemName" serializeAs="String">
+        <value>""</value>
+      </setting>
+      <setting name="ItemTotal" serializeAs="String">
+        <value>0</value>
+      </setting>
+      <setting name="TaxRate" serializeAs="String">
+        <value>0</value>
+      </setting>
+    </sales_buy.Properties.Settings>
+  </userSettings>
+
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <dependentAssembly>
+        <assemblyIdentity name="Newtonsoft.Json" publicKeyToken="30ad4fe6b2a6aeed" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-13.0.0.0" newVersion="13.0.3" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Net.Http" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.1.1.3" newVersion="4.1.1.3" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Runtime.CompilerServices.Unsafe" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-6.0.0.0" newVersion="6.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Buffers" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.3.0" newVersion="4.0.3.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Numerics.Vectors" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.1.4.0" newVersion="4.1.4.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="Microsoft.Bcl.AsyncInterfaces" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-9.0.0.3" newVersion="9.0.0.3" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Memory" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.0.1.2" newVersion="4.0.1.2" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Diagnostics.DiagnosticSource" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-6.0.0.2" newVersion="6.0.0.2" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Text.Json" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-9.0.0.0" newVersion="9.0.0.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Security.Cryptography.Cng" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-4.3.1.0" newVersion="4.3.1.0" />
+      </dependentAssembly>
+      <dependentAssembly>
+        <assemblyIdentity name="System.Text.Encodings.Web" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+        <bindingRedirect oldVersion="0.0.0.0-9.0.0.0" newVersion="9.0.0.0" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+</configuration>
+

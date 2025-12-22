@@ -1,0 +1,97 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="sales_buy.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="ItemQty" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="ItemBuyPriceTax" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="ItemDiscount" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="ItemUnit" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Kg</Value>
+    </Setting>
+    <Setting Name="Total_Order" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="checkbutton" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="Pro_ID" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="user_name" Type="System.String" Scope="User">
+      <Value Profile="(Default)">123</Value>
+    </Setting>
+    <Setting Name="ItemSalePriceTax" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="ItemUpdateQty" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="ItemUpdateBuyPriceTax" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="Stock_Id" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="Price" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="SellerName" Type="System.String" Scope="User">
+      <Value Profile="(Default)">مؤسسة يزن للتجهيزات العلمية</Value>
+    </Setting>
+    <Setting Name="SellerTaxNumber" Type="System.String" Scope="User">
+      <Value Profile="(Default)">1160788</Value>
+    </Setting>
+    <Setting Name="incomeSource" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">275570</Value>
+    </Setting>
+    <Setting Name="clientId" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">9313875e-59ca-446b-9dad-fb84db6a9d03</Value>
+    </Setting>
+    <Setting Name="secretKey" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Gj5nS9wyYHRadaVffz5VKB4v4wlVWyPhcJvrTD4NHtNC6UPzvQct7ipnaMX1vztop+sXgaqfI+uKPyP5dJo2V8bjOTF+9ckviSzmAAyX0G7Pw6l11mn+ar8c/NTXRk5tBNgA0XPlsDFmaLS1IHgRyOP4T605hi+vFULXpW6ErwhYN70FbnxiKlvmhGN0iDZZdnS7e4MV4xEN3Z+ZWIwOsZ8gVKOQomYA2ZgYThZXWZwgb+Ag9dztrMcXYfsHbZZm2tBfMbRxTdO7M/s5Vq3S9w==
+</Value>
+    </Setting>
+    <Setting Name="apiUrl" Type="System.String" Scope="User">
+      <Value Profile="(Default)">https://backend.jofotara.gov.jo/core/invoices/</Value>
+    </Setting>
+    <Setting Name="StreetName" Type="System.String" Scope="User">
+      <Value Profile="(Default)">شارع الملك حسين</Value>
+    </Setting>
+    <Setting Name="CityName" Type="System.String" Scope="User">
+      <Value Profile="(Default)">عمان</Value>
+    </Setting>
+    <Setting Name="postalCode" Type="System.String" Scope="User">
+      <Value Profile="(Default)">11181</Value>
+    </Setting>
+    <Setting Name="CountrySubentity" Type="System.String" Scope="User">
+      <Value Profile="(Default)">العاصمة</Value>
+    </Setting>
+    <Setting Name="ProvinceCode" Type="System.String" Scope="User">
+      <Value Profile="(Default)">JO-AM</Value>
+    </Setting>
+    <Setting Name="ItemSalePrice" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="TotalBeforeTax" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="TotalTax" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="ItemName" Type="System.String" Scope="User">
+      <Value Profile="(Default)">""</Value>
+    </Setting>
+    <Setting Name="ItemTotal" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="TaxRate" Type="System.Decimal" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

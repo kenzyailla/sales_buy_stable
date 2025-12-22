@@ -1,0 +1,20 @@
+﻿{
+  "InvoiceId": 2586,
+  "BuyerName": "ماجد الميمي",
+  "BuyerTaxNo": "N/A",
+  "SellerName": "مؤسسة يزن للتجهيزات العلمية",
+  "SellerTaxNo": "1160788",
+  "InvoiceDate": "2025-05-29T00:00:00",
+  "TotalAmount": 271.60000610351562,
+  "TotalTax": 37.462070465087891,
+  "Lines": [
+    {
+      "Description": "ethanol absolute 99.9",
+      "Quantity": 194.0,
+      "UnitPrice": 1.2068965435028076,
+      "TaxAmount": 37.462070465087891,
+      "TaxRate": 16.0,
+      "LineTotal": 234.13792943954468
+    }
+  ]
+}

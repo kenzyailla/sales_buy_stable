@@ -1,7 +1,29 @@
-﻿*.msi
+﻿# Build output
+bin/
+obj/
+publish/
+
+# NuGet packages
+packages/
+
+# Installer & binaries
 *.exe
-CRRuntime_*
-Crystal Reports for .NET Framework*
-DotNetFX*
-NDP*.exe
-Setup*/
+*.dll
+*.pdb
+*.msi
+
+# Logs & temp
+*.log
+Thumbs.db
+
+# Generated invoices / QR
+Invoices*/
+InvoicesXML/
+InvoicesJson/
+InvoicesImages/
+QR/
+
+# User specific
+*.user
+*.suo
+*.cache

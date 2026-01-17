@@ -92,6 +92,8 @@ namespace sales_buy
             this.txtdiscount = new System.Windows.Forms.TextBox();
             this.label15 = new System.Windows.Forms.Label();
             this.txtdisc = new System.Windows.Forms.TextBox();
+            this.rtbConditions = new System.Windows.Forms.RichTextBox();
+            this.lblConditions = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSale)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picQR)).BeginInit();
             this.SuspendLayout();
@@ -351,7 +353,7 @@ namespace sales_buy
             this.label8.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.label8.Font = new System.Drawing.Font("Noto Kufi Arabic", 10.2F, System.Drawing.FontStyle.Bold);
             this.label8.ForeColor = System.Drawing.Color.Teal;
-            this.label8.Location = new System.Drawing.Point(31, 599);
+            this.label8.Location = new System.Drawing.Point(858, 636);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(120, 39);
             this.label8.TabIndex = 123;
@@ -374,7 +376,7 @@ namespace sales_buy
             this.label5.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.label5.Font = new System.Drawing.Font("Noto Kufi Arabic", 10.2F, System.Drawing.FontStyle.Bold);
             this.label5.ForeColor = System.Drawing.Color.Teal;
-            this.label5.Location = new System.Drawing.Point(269, 598);
+            this.label5.Location = new System.Drawing.Point(709, 636);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(143, 39);
             this.label5.TabIndex = 121;
@@ -719,11 +721,30 @@ namespace sales_buy
             this.txtdisc.TabIndex = 170;
             this.txtdisc.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
+            // rtbConditions
+            // 
+            this.rtbConditions.Location = new System.Drawing.Point(31, 538);
+            this.rtbConditions.Name = "rtbConditions";
+            this.rtbConditions.Size = new System.Drawing.Size(365, 137);
+            this.rtbConditions.TabIndex = 172;
+            this.rtbConditions.Text = "";
+            this.rtbConditions.Leave += new System.EventHandler(this.rtbConditions_Leave);
+            // 
+            // lblConditions
+            // 
+            this.lblConditions.AutoSize = true;
+            this.lblConditions.Location = new System.Drawing.Point(157, 501);
+            this.lblConditions.Name = "lblConditions";
+            this.lblConditions.Size = new System.Drawing.Size(0, 37);
+            this.lblConditions.TabIndex = 173;
+            // 
             // frm_Sale
             // 
             this.Appearance.Options.UseFont = true;
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.ClientSize = new System.Drawing.Size(1543, 697);
+            this.Controls.Add(this.lblConditions);
+            this.Controls.Add(this.rtbConditions);
             this.Controls.Add(this.label15);
             this.Controls.Add(this.txtdisc);
             this.Controls.Add(this.txtdiscount);
@@ -860,5 +881,7 @@ namespace sales_buy
         private System.Windows.Forms.TextBox txtdiscount;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.TextBox txtdisc;
+        private System.Windows.Forms.RichTextBox rtbConditions;
+        private System.Windows.Forms.Label lblConditions;
     }
 }

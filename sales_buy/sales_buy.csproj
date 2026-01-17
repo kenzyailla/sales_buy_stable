@@ -62,7 +62,7 @@
     <GenerateManifests>true</GenerateManifests>
   </PropertyGroup>
   <PropertyGroup>
-    <SignManifests>true</SignManifests>
+    <SignManifests>false</SignManifests>
   </PropertyGroup>
   <PropertyGroup>
     <SignAssembly>true</SignAssembly>
@@ -452,6 +452,12 @@
     <Compile Include="frm_Product.Designer.cs">
       <DependentUpon>frm_Product.cs</DependentUpon>
     </Compile>
+    <Compile Include="frm_Qty.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Qty.Designer.cs">
+      <DependentUpon>frm_Qty.cs</DependentUpon>
+    </Compile>
     <Compile Include="frm_reportSaheb.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -806,6 +812,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frm_Product.resx">
       <DependentUpon>frm_Product.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Qty.resx">
+      <DependentUpon>frm_Qty.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frm_reportSaheb.resx">
       <DependentUpon>frm_reportSaheb.cs</DependentUpon>

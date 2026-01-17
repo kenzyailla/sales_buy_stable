@@ -41,6 +41,7 @@
             this.barButtonItem123 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem124 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem129 = new DevExpress.XtraBars.BarButtonItem();
+            this.barButtonItem130 = new DevExpress.XtraBars.BarButtonItem();
             this.ribbonPageGroup48 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             this.ribbonPageGroup16 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             this.ribbonPage9 = new DevExpress.XtraBars.Ribbon.RibbonPage();
@@ -147,6 +148,8 @@
             this.barButtonItem58 = new DevExpress.XtraBars.BarButtonItem();
             this.ribbonPageGroup50 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             this.barButtonItem59 = new DevExpress.XtraBars.BarButtonItem();
+            this.ribbonPageGroup73 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            this.barButtonItem131 = new DevExpress.XtraBars.BarButtonItem();
             this.barButtonItem53 = new DevExpress.XtraBars.BarButtonItem();
             this.ribbonPageGroup21 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             this.ribbonPageGroup20 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -305,7 +308,6 @@
             this.barDockControl11 = new DevExpress.XtraBars.BarDockControl();
             this.barDockControl12 = new DevExpress.XtraBars.BarDockControl();
             this.fluentDesignFormControl1 = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl();
-            this.barButtonItem130 = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)(this.ribbonControl1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.toolbarFormManager1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.applicationMenu1)).BeginInit();
@@ -319,9 +321,9 @@
             // fluentDesignFormContainer1
             // 
             this.fluentDesignFormContainer1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.fluentDesignFormContainer1.Location = new System.Drawing.Point(17, 237);
+            this.fluentDesignFormContainer1.Location = new System.Drawing.Point(17, 240);
             this.fluentDesignFormContainer1.Name = "fluentDesignFormContainer1";
-            this.fluentDesignFormContainer1.Size = new System.Drawing.Size(1349, 446);
+            this.fluentDesignFormContainer1.Size = new System.Drawing.Size(1349, 443);
             this.fluentDesignFormContainer1.TabIndex = 1;
             this.fluentDesignFormContainer1.Click += new System.EventHandler(this.fluentDesignFormContainer1_Click);
             // 
@@ -480,6 +482,13 @@
             this.barButtonItem129.Name = "barButtonItem129";
             this.barButtonItem129.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             this.barButtonItem129.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem129_ItemClick);
+            // 
+            // barButtonItem130
+            // 
+            this.barButtonItem130.Caption = "القبض الجديد";
+            this.barButtonItem130.Id = 165;
+            this.barButtonItem130.Name = "barButtonItem130";
+            this.barButtonItem130.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem130_ItemClick);
             // 
             // ribbonPageGroup48
             // 
@@ -2197,7 +2206,8 @@
             this.ribbonPage4.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] {
             this.ribbonPageGroup47,
             this.ribbonPageGroup49,
-            this.ribbonPageGroup50});
+            this.ribbonPageGroup50,
+            this.ribbonPageGroup73});
             this.ribbonPage4.Name = "ribbonPage4";
             this.ribbonPage4.Text = "المشتريات";
             // 
@@ -2314,6 +2324,37 @@
             this.barButtonItem59.Name = "barButtonItem59";
             this.barButtonItem59.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             this.barButtonItem59.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem59_ItemClick);
+            // 
+            // ribbonPageGroup73
+            // 
+            this.ribbonPageGroup73.ItemLinks.Add(this.barButtonItem131);
+            this.ribbonPageGroup73.Name = "ribbonPageGroup73";
+            // 
+            // barButtonItem131
+            // 
+            this.barButtonItem131.Caption = "الكميات";
+            this.barButtonItem131.Id = 166;
+            this.barButtonItem131.ItemAppearance.Disabled.Font = new System.Drawing.Font("Noto Kufi Arabic", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.barButtonItem131.ItemAppearance.Disabled.ForeColor = System.Drawing.Color.Red;
+            this.barButtonItem131.ItemAppearance.Disabled.Options.UseFont = true;
+            this.barButtonItem131.ItemAppearance.Disabled.Options.UseForeColor = true;
+            this.barButtonItem131.ItemAppearance.Disabled.Options.UseTextOptions = true;
+            this.barButtonItem131.ItemAppearance.Disabled.TextOptions.WordWrap = DevExpress.Utils.WordWrap.NoWrap;
+            this.barButtonItem131.ItemAppearance.Hovered.Font = new System.Drawing.Font("Noto Kufi Arabic", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.barButtonItem131.ItemAppearance.Hovered.ForeColor = System.Drawing.Color.Blue;
+            this.barButtonItem131.ItemAppearance.Hovered.Options.UseFont = true;
+            this.barButtonItem131.ItemAppearance.Hovered.Options.UseForeColor = true;
+            this.barButtonItem131.ItemAppearance.Hovered.Options.UseTextOptions = true;
+            this.barButtonItem131.ItemAppearance.Hovered.TextOptions.WordWrap = DevExpress.Utils.WordWrap.NoWrap;
+            this.barButtonItem131.ItemAppearance.Normal.Font = new System.Drawing.Font("Noto Kufi Arabic Medium", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.barButtonItem131.ItemAppearance.Normal.ForeColor = System.Drawing.Color.Blue;
+            this.barButtonItem131.ItemAppearance.Normal.Options.UseFont = true;
+            this.barButtonItem131.ItemAppearance.Normal.Options.UseForeColor = true;
+            this.barButtonItem131.ItemAppearance.Normal.Options.UseTextOptions = true;
+            this.barButtonItem131.ItemAppearance.Normal.TextOptions.WordWrap = DevExpress.Utils.WordWrap.NoWrap;
+            this.barButtonItem131.Name = "barButtonItem131";
+            this.barButtonItem131.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            this.barButtonItem131.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem131_ItemClick);
             // 
             // barButtonItem53
             // 
@@ -4693,9 +4734,10 @@
             this.barButtonItem127,
             this.barButtonItem128,
             this.barButtonItem129,
-            this.barButtonItem130});
+            this.barButtonItem130,
+            this.barButtonItem131});
             this.ribbonControl1.Location = new System.Drawing.Point(17, 39);
-            this.ribbonControl1.MaxItemId = 166;
+            this.ribbonControl1.MaxItemId = 167;
             this.ribbonControl1.Name = "ribbonControl1";
             this.ribbonControl1.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] {
             this.ribbonPage1,
@@ -4710,7 +4752,7 @@
             this.ribbonPage10,
             this.ribbonPage11});
             this.ribbonControl1.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonControlStyle.Office2010;
-            this.ribbonControl1.Size = new System.Drawing.Size(1349, 198);
+            this.ribbonControl1.Size = new System.Drawing.Size(1349, 201);
             this.ribbonControl1.Click += new System.EventHandler(this.ribbonControl1_Click);
             // 
             // barDockControlBottom
@@ -5226,13 +5268,6 @@
             this.fluentDesignFormControl1.TabStop = false;
             this.fluentDesignFormControl1.Click += new System.EventHandler(this.fluentDesignFormControl1_Click);
             // 
-            // barButtonItem130
-            // 
-            this.barButtonItem130.Caption = "القبض الجديد";
-            this.barButtonItem130.Id = 165;
-            this.barButtonItem130.Name = "barButtonItem130";
-            this.barButtonItem130.ItemClick += new DevExpress.XtraBars.ItemClickEventHandler(this.barButtonItem130_ItemClick);
-            // 
             // Form1
             // 
             this.Appearance.FontStyleDelta = System.Drawing.FontStyle.Bold;
@@ -5565,6 +5600,8 @@
         private DevExpress.XtraBars.BarButtonItem barButtonItem127;
         private DevExpress.XtraBars.BarButtonItem barButtonItem129;
         private DevExpress.XtraBars.BarButtonItem barButtonItem130;
+        private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup73;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem131;
     }
 }
 

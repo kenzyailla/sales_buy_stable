@@ -1,28 +1,34 @@
-﻿# Build output
+﻿# ======================
+# Build output
 bin/
 obj/
 publish/
 
+# ======================
 # NuGet packages
 packages/
 
+# ======================
 # Installer & binaries
 *.exe
 *.dll
 *.pdb
 *.msi
 
+# ======================
 # Logs & temp
 *.log
 Thumbs.db
 
+# ======================
 # Generated invoices / QR
 Invoices*/
-InvoicesXML/
-InvoicesJson/
 InvoicesImages/
+InvoicesJson/
+InvoicesXML/
 QR/
 
+# ======================
 # User specific
 *.user
 *.suo

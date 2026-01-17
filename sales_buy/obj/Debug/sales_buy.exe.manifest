@@ -750,14 +750,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="sales_buy.exe" size="1758160">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="sales_buy.exe" size="1764352">
       <assemblyIdentity name="sales_buy" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>L/+YwdObYCvrF6yMDTnAj/QCNqlmDEfxp5fLeU++APs=</dsig:DigestValue>
+        <dsig:DigestValue>xs3QV3JXCfjeMUjxHA9Ts5vReDDq+8pKAMPsBeqp8Dw=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

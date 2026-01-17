@@ -833,6 +833,14 @@ namespace sales_buy
             rpt.SetParameterValue("QRCode", qrFile);
             rpt.SetParameterValue("IsPosted", isPosted);
 
+            // تمرير النص
+            string conditions = string.IsNullOrWhiteSpace(rtbConditions.Text)
+                ? ""
+                : rtbConditions.Text.Trim();
+
+            rpt.SetParameterValue("ConditionsText", conditions);
+
+
             string type = rdbcash.Checked ? "Cash" :
                           rdbagel.Checked ? "Credit" : "فاتورة صفرية";
             rpt.SetParameterValue("Type", type);
@@ -1486,7 +1494,13 @@ namespace sales_buy
 
         }
 
-   
+        private void rtbConditions_Leave(object sender, EventArgs e)
+        {
+            bool show = !string.IsNullOrWhiteSpace(rtbConditions.Text);
+
+            rtbConditions.Visible = show;
+            lblConditions.Visible = show; // إن وجد
+        }
     }
 }
   

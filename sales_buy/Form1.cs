@@ -758,5 +758,12 @@ namespace sales_buy
             frm_kabd_new frm = new frm_kabd_new();
             frm.ShowDialog();
         }
+
+        private void barButtonItem131_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+        {
+            frm_Qty frm = new frm_Qty();
+            frm.ShowDialog();
+
+        }
     }
    }

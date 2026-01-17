@@ -12,6 +12,7 @@ using System.IO;
 using QRCoder;
 using System.Data.SqlClient;
 using System.Reflection;
+using System.Drawing.Imaging;
 
 namespace sales_buy
 {
@@ -31,6 +32,8 @@ namespace sales_buy
             dgv16.DoubleClick += (s, e) => ExpandGrid(dgv16);
             dgv0.DoubleClick += (s, e) => ExpandGrid(dgv0);
             dgv4.DoubleClick += (s, e) => ExpandGrid(dgv4);
+
+         
 
         }
         database db = new database();
@@ -417,32 +420,116 @@ namespace sales_buy
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
+            //            int Id = Convert.ToInt32(txtsearsh.Text);
+            //            decimal totalOrder = Convert.ToDecimal(dgv16.CurrentRow.Cells[11].Value);
+            //            DataTable tblrpt = db.readData(@"
+            //       SELECT 
+            //    [Order_ID] AS 'رقم الفاتورة',
+            //    Kolhom.Kol_Name AS 'اسم العميل',
+            //    Products.Pro_Name AS 'اسم الصنف',
+            //    [Date] AS 'التاريخ',
+            //    CAST([Sales_Detalies].[Qty] AS decimal(18,3)) AS 'الكمية',
+            //    CAST([price] AS decimal(18,3)) AS 'السعر',
+            //    CAST([discount] AS decimal(18,3)) AS 'الخصم',
+            //    CAST([total] AS decimal(18,3)) AS 'المجموع',
+            //    [Unit] AS 'الوحدة',
+            //    CAST([Sales_Detalies].[Tax_Value] * [Sales_Detalies].[Qty] AS decimal(18,3)) AS 'الضريبة',
+            //    CAST([Price_Tax] AS decimal(18,3)) AS 'السعر بعد الضريبة',
+            //    CAST([TaxNo] AS decimal(18,3)) AS 'نسبة الضريبة'
+            //FROM 
+            //    [dbo].[Sales_Detalies]
+            //INNER JOIN 
+            //    Products ON Sales_Detalies.Pro_ID = Products.Pro_ID
+            //INNER JOIN 
+            //    Kolhom ON Kolhom.Kol_ID = Sales_Detalies.Cust_ID
+            //WHERE 
+            //            Order_ID = " + Id, "");
+
+            //            if (tblrpt.Rows.Count == 0)
+            //            {
+            //                MessageBox.Show("لم يتم العثور على بيانات للفاتورة.");
+            //                return;
+            //            }
+
+            //            //-------------------------------------
+
+            //            Clipboard.Clear();
+
+            //            DataTable dt_Qr = new DataTable();
+            //            bool IsPosted = false;
+
+            //            dt_Qr = db.readData(@"select QrCode from Sales where Order_ID=" + Id, "");
+
+            //            string xQrCode = string.Empty;
+
+            //            if (dt_Qr.Rows.Count > 0)
+            //            {
+            //                xQrCode = dt_Qr.Rows[0]["QrCode"].ToString();
+
+            //                if (xQrCode.Trim().Length > 0)
+            //                {
+            //                    IsPosted = true;
+            //                }
+
+            //                generateQrCode(xQrCode);
+            //            }
+
+            //            string filename = @Environment.CurrentDirectory + @"\QR\QRCODE" + ".jpg";
+
+
+
+            //            //-------------------------------------
+            //            MonyToString mn = new MonyToString();
+
+            //            string Taf = mn.NumToStr((double)totalOrder) + " لاغير";
+
+
+            //            //إعداد التقرير
+            //            frm_printing frm = new frm_printing();
+            //            rptsalesnewprint rpt = new rptsalesnewprint();
+
+            //            rpt.SetDatabaseLogon("", "", ".\\SQLEXPRESS", "kenzy_system");
+            //            rpt.SetDataSource(tblrpt);
+            //            rpt.SetParameterValue("ID", Id);
+            //            rpt.SetParameterValue("toto", totalOrder);
+            //            rpt.SetParameterValue("ArabicWords", Taf);
+            //            rpt.SetParameterValue("QRCode", filename);
+            //            rpt.SetParameterValue("IsPosted", IsPosted);
+
+
+            //            rpt.SetParameterValue("Type","فاتورة");
+
+            //            string qrPath = $@"C:\InvoicesImages\QRCode_{Id}.png";
+
+
+            //            frm.crystalReportViewer1.ReportSource = rpt;
+
+            //            // الطباعة
+            //            System.Drawing.Printing.PrintDocument printDocument = new System.Drawing.Printing.PrintDocument();
+            //            rpt.PrintOptions.PrinterName = printDocument.PrinterSettings.PrinterName;
+            //            frm.ShowDialog();
+
             int Id = Convert.ToInt32(txtsearsh.Text);
-            /*   decimal totalOrder = decimal.Parse(dgvSale.CurrentRow.Cells[11].Value); */ // تعديل إلى decimal بدلاً من double لزيادة الدقة
             decimal totalOrder = Convert.ToDecimal(dgv16.CurrentRow.Cells[11].Value);
-            // استعلام جلب البيانات مع التنسيقات المناسبة
+
             DataTable tblrpt = db.readData(@"
-       SELECT 
+SELECT 
     [Order_ID] AS 'رقم الفاتورة',
     Kolhom.Kol_Name AS 'اسم العميل',
     Products.Pro_Name AS 'اسم الصنف',
     [Date] AS 'التاريخ',
-    CAST([Sales_Detalies].[Qty] AS decimal(18,3)) AS 'الكمية',
-    CAST([price] AS decimal(18,3)) AS 'السعر',
-    CAST([discount] AS decimal(18,3)) AS 'الخصم',
-    CAST([total] AS decimal(18,3)) AS 'المجموع',
+    CAST(Sales_Detalies.Qty AS decimal(18,3)) AS 'الكمية',
+    CAST(price AS decimal(18,3)) AS 'السعر',
+    CAST(discount AS decimal(18,3)) AS 'الخصم',
+    CAST(total AS decimal(18,3)) AS 'المجموع',
     [Unit] AS 'الوحدة',
-    CAST([Sales_Detalies].[Tax_Value] * [Sales_Detalies].[Qty] AS decimal(18,3)) AS 'الضريبة',
-    CAST([Price_Tax] AS decimal(18,3)) AS 'السعر بعد الضريبة',
-    CAST([TaxNo] AS decimal(18,3)) AS 'نسبة الضريبة'
-FROM 
-    [dbo].[Sales_Detalies]
-INNER JOIN 
-    Products ON Sales_Detalies.Pro_ID = Products.Pro_ID
-INNER JOIN 
-    Kolhom ON Kolhom.Kol_ID = Sales_Detalies.Cust_ID
-WHERE 
-            Order_ID = " + Id, "");
+    CAST(Sales_Detalies.Tax_Value * Sales_Detalies.Qty AS decimal(18,3)) AS 'الضريبة',
+    CAST(Price_Tax AS decimal(18,3)) AS 'السعر بعد الضريبة',
+    CAST(TaxNo AS decimal(18,3)) AS 'نسبة الضريبة'
+FROM Sales_Detalies
+INNER JOIN Products ON Sales_Detalies.Pro_ID = Products.Pro_ID
+INNER JOIN Kolhom ON Kolhom.Kol_ID = Sales_Detalies.Cust_ID
+WHERE Order_ID = " + Id, "");
 
             if (tblrpt.Rows.Count == 0)
             {
@@ -450,118 +537,82 @@ WHERE
                 return;
             }
 
-            //-------------------------------------
-
-            Clipboard.Clear();
-
-            DataTable dt_Qr = new DataTable();
+            // ================= QR =================
             bool IsPosted = false;
+            string xQrCode = "";
 
-            dt_Qr = db.readData(@"select QrCode from Sales where Order_ID=" + Id, "");
-
-            string xQrCode = string.Empty;
+            DataTable dt_Qr = db.readData(
+                @"SELECT QrCode FROM Sales WHERE Order_ID=" + Id, "");
 
             if (dt_Qr.Rows.Count > 0)
-            {
                 xQrCode = dt_Qr.Rows[0]["QrCode"].ToString();
 
-                if (xQrCode.Trim().Length > 0)
-                {
-                    IsPosted = true;
-                }
+            string qrPath = $@"C:\InvoicesImages\QRCode_{Id}.jpg";
 
-                generateQrCode(xQrCode);
+            if (!string.IsNullOrWhiteSpace(xQrCode))
+            {
+
+                IsPosted = true;
+                GenerateQrCode(xQrCode, qrPath);
             }
 
-            string filename = @Environment.CurrentDirectory + @"\QR\QRCODE" + ".jpg";
-
-
-
-            //-------------------------------------
+            // ================= المبلغ كتابة =================
             MonyToString mn = new MonyToString();
-
             string Taf = mn.NumToStr((double)totalOrder) + " لاغير";
 
-
-            //إعداد التقرير
-            frm_printing frm = new frm_printing();
+            // ================= التقرير =================
             rptsalesnewprint rpt = new rptsalesnewprint();
-
-            rpt.SetDatabaseLogon("", "", ".\\SQLEXPRESS", "kenzy_system");
+            rpt.SetDatabaseLogon("", "", @".\SQLEXPRESS", "kenzy_system");
             rpt.SetDataSource(tblrpt);
+
             rpt.SetParameterValue("ID", Id);
             rpt.SetParameterValue("toto", totalOrder);
-            //rpt.SetParameterValue("ArabicWords", NumberConverter.ConvertToArabicWords((double)totalOrder));
             rpt.SetParameterValue("ArabicWords", Taf);
-            rpt.SetParameterValue("QRCode", filename);
+            rpt.SetParameterValue("QRCode", qrPath);
             rpt.SetParameterValue("IsPosted", IsPosted);
+            rpt.SetParameterValue("Type", "فاتورة");
 
-            //string Type = "";
-            //if (rdbcash.Checked == true)
-            //{
-            //    Type = "فاتورة نقدية";
-            //}
-            //else if (rdbagel.Checked == true)
-            //{
-            //    Type = "فاتورة ذمم";
-            //}
-            //else if (rbtnzero.Checked == true)
-            //{
-            //    Type = "فاتورة صفرية";
-            //}
-            rpt.SetParameterValue("Type","فاتورة");
-
-            string qrPath = $@"C:\InvoicesImages\QRCode_{Id}.png";
-            //rpt.SetParameterValue("QRCodeImagePath", qrPath);
-
+            frm_printing frm = new frm_printing();
             frm.crystalReportViewer1.ReportSource = rpt;
-
-            // الطباعة
-            System.Drawing.Printing.PrintDocument printDocument = new System.Drawing.Printing.PrintDocument();
-            rpt.PrintOptions.PrinterName = printDocument.PrinterSettings.PrinterName;
             frm.ShowDialog();
 
         }
 
-        public byte[] generateQrCode(string _QrCode)
-        {
+        //public byte[] generateQrCode(string qrText, string filePath)
+        //{
+            private void GenerateQrCode(string qrText, string filePath)
+            {
+                try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(filePath));
 
-            string filename = string.Empty;
+                using (QRCodeGenerator qrGenerator = new QRCodeGenerator())
+                using (QRCodeData qrCodeData =
+                       qrGenerator.CreateQrCode(qrText, QRCodeGenerator.ECCLevel.Q))
+                using (QRCode qrCode = new QRCode(qrCodeData))
+                using (Bitmap bmp = qrCode.GetGraphic(20))
+                {
+                    bmp.Save(filePath, ImageFormat.Jpeg);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "خطأ أثناء إنشاء QR Code:\n" + ex.Message,
+                    "QR Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
 
-            filename = @Environment.CurrentDirectory + @"\QR\QRCODE" + ".jpg";
 
-            FileStream fstream = new FileStream(filename, FileMode.Create);
 
-            QRCodeGenerator qrGenerator = new QRCodeGenerator();
 
-            QRCodeData qrCodeData = qrGenerator.CreateQrCode(_QrCode, QRCodeGenerator.ECCLevel.Q);
-
-            QRCode qrCode = new QRCode(qrCodeData);
-
-            picQR.Image = qrCode.GetGraphic(20);
-
-            picQR.Image.Save(fstream, System.Drawing.Imaging.ImageFormat.Jpeg);
-
-            fstream.Close();
-
-            byte[] imageData = File.ReadAllBytes(filename);
-
-            return imageData;
 
         }
         private void dgvSale_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            //frm_SaleUpdate fa = new frm_SaleUpdate();
-            //fa.Number_sale_ = 1;
-            //decimal bb = 0;
-            //bb = Convert.ToDecimal(dgv16.CurrentRow.Cells[0].Value);
-            //fa.txtId.Text = bb.ToString();
-            //if(fa.txtId.Text ==bb.ToString())
-            //{
-            //    fa.show();
-
-            //}
-            //fa.ShowDialog();
+           
         }
         private void FormatAllDataGrids()
         {

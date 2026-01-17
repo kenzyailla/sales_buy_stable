@@ -1,16 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Invoice xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">
   <cbc:ProfileID>reporting:1.0</cbc:ProfileID>
-  <cbc:ID>EIN00312</cbc:ID>
-  <cbc:UUID>36961549-f24a-4a7c-89ef-c2be3aa8e222</cbc:UUID>
-  <cbc:IssueDate>2025-12-21</cbc:IssueDate>
+  <cbc:ID>EIN00343</cbc:ID>
+  <cbc:UUID>35317d9b-1e9a-43e2-afa4-595db03f45e0</cbc:UUID>
+  <cbc:IssueDate>2026-01-17</cbc:IssueDate>
   <cbc:InvoiceTypeCode name="012">388</cbc:InvoiceTypeCode>
   <cbc:Note></cbc:Note>
   <cbc:DocumentCurrencyCode>JOD</cbc:DocumentCurrencyCode>
   <cbc:TaxCurrencyCode>JOD</cbc:TaxCurrencyCode>
   <cac:AdditionalDocumentReference>
     <cbc:ID>ICV</cbc:ID>
-    <cbc:UUID>EIN00312</cbc:UUID>
+    <cbc:UUID>EIN00343</cbc:UUID>
   </cac:AdditionalDocumentReference>
   <cac:AccountingSupplierParty>
     <cac:Party>
@@ -49,7 +49,7 @@
         </cac:TaxScheme>
       </cac:PartyTaxScheme>
       <cac:PartyLegalEntity>
-        <cbc:RegistrationName>شركة ابن رشد لتكنولوجيا المياه المحترمين </cbc:RegistrationName>
+        <cbc:RegistrationName>عميل نقدي</cbc:RegistrationName>
       </cac:PartyLegalEntity>
     </cac:Party>
     <cac:AccountingContact>
@@ -69,23 +69,23 @@
     <cbc:Amount currencyID="JO">0.00000</cbc:Amount>
   </cac:AllowanceCharge>
   <cac:TaxTotal>
-    <cbc:TaxAmount currencyID="JO">39.56800</cbc:TaxAmount>
+    <cbc:TaxAmount currencyID="JO">6.40000</cbc:TaxAmount>
   </cac:TaxTotal>
   <cac:LegalMonetaryTotal>
-    <cbc:TaxExclusiveAmount currencyID="JO">247.30000</cbc:TaxExclusiveAmount>
-    <cbc:TaxInclusiveAmount currencyID="JO">286.86800</cbc:TaxInclusiveAmount>
+    <cbc:TaxExclusiveAmount currencyID="JO">40.00000</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="JO">46.40000</cbc:TaxInclusiveAmount>
     <cbc:AllowanceTotalAmount currencyID="JO">0.00000</cbc:AllowanceTotalAmount>
-    <cbc:PayableAmount currencyID="JO">286.86800</cbc:PayableAmount>
+    <cbc:PayableAmount currencyID="JO">46.40000</cbc:PayableAmount>
   </cac:LegalMonetaryTotal>
   <cac:InvoiceLine>
     <cbc:ID>1</cbc:ID>
-    <cbc:InvoicedQuantity unitCode="PCE">194.00000</cbc:InvoicedQuantity>
-    <cbc:LineExtensionAmount currencyID="JO">223.10000</cbc:LineExtensionAmount>
+    <cbc:InvoicedQuantity unitCode="PCE">10.00000</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="JO">40.00000</cbc:LineExtensionAmount>
     <cac:TaxTotal>
-      <cbc:TaxAmount currencyID="JO">35.69600</cbc:TaxAmount>
-      <cbc:RoundingAmount currencyID="JO">258.79600</cbc:RoundingAmount>
+      <cbc:TaxAmount currencyID="JO">6.40000</cbc:TaxAmount>
+      <cbc:RoundingAmount currencyID="JO">46.40000</cbc:RoundingAmount>
       <cac:TaxSubtotal>
-        <cbc:TaxAmount currencyID="JO">35.69600</cbc:TaxAmount>
+        <cbc:TaxAmount currencyID="JO">6.40000</cbc:TaxAmount>
         <cac:TaxCategory>
           <cbc:ID schemeAgencyID="6" schemeID="UN/ECE 5305">S</cbc:ID>
           <cbc:Percent>16.00</cbc:Percent>
@@ -96,40 +96,10 @@
       </cac:TaxSubtotal>
     </cac:TaxTotal>
     <cac:Item>
-      <cbc:Name>ethanol absolute 99.9</cbc:Name>
+      <cbc:Name>Isopropyl myristate</cbc:Name>
     </cac:Item>
     <cac:Price>
-      <cbc:PriceAmount currencyID="JO">1.15000</cbc:PriceAmount>
-      <cac:AllowanceCharge>
-        <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
-        <cbc:AllowanceChargeReason>DISCOUNT</cbc:AllowanceChargeReason>
-        <cbc:Amount currencyID="JO">0.00000</cbc:Amount>
-      </cac:AllowanceCharge>
-    </cac:Price>
-  </cac:InvoiceLine>
-  <cac:InvoiceLine>
-    <cbc:ID>2</cbc:ID>
-    <cbc:InvoicedQuantity unitCode="PCE">20.00000</cbc:InvoicedQuantity>
-    <cbc:LineExtensionAmount currencyID="JO">24.20000</cbc:LineExtensionAmount>
-    <cac:TaxTotal>
-      <cbc:TaxAmount currencyID="JO">3.87200</cbc:TaxAmount>
-      <cbc:RoundingAmount currencyID="JO">28.07200</cbc:RoundingAmount>
-      <cac:TaxSubtotal>
-        <cbc:TaxAmount currencyID="JO">3.87200</cbc:TaxAmount>
-        <cac:TaxCategory>
-          <cbc:ID schemeAgencyID="6" schemeID="UN/ECE 5305">S</cbc:ID>
-          <cbc:Percent>16.00</cbc:Percent>
-          <cac:TaxScheme>
-            <cbc:ID schemeAgencyID="6" schemeID="UN/ECE 5153">VAT</cbc:ID>
-          </cac:TaxScheme>
-        </cac:TaxCategory>
-      </cac:TaxSubtotal>
-    </cac:TaxTotal>
-    <cac:Item>
-      <cbc:Name>acetone</cbc:Name>
-    </cac:Item>
-    <cac:Price>
-      <cbc:PriceAmount currencyID="JO">1.21000</cbc:PriceAmount>
+      <cbc:PriceAmount currencyID="JO">4.00000</cbc:PriceAmount>
       <cac:AllowanceCharge>
         <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
         <cbc:AllowanceChargeReason>DISCOUNT</cbc:AllowanceChargeReason>

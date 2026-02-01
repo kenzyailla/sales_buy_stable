@@ -228,7 +228,6 @@ namespace sales_buy
         );
         private void btnsearsh_Click(object sender, EventArgs e)
         {
-
             //string date1;
             //string date2;
             //date1 = dtpfrom.Value.ToString("yyyy-MM-dd");
@@ -379,7 +378,7 @@ namespace sales_buy
 
             //}
             //catch (Exception) { }
-          
+
             string date1 = dtpfrom.Value.ToString("yyyy-MM-dd");
             string date2 = DtpTo.Value.ToString("yyyy-MM-dd");
 
@@ -444,13 +443,14 @@ namespace sales_buy
                 }
 
                 txttotal.Text = Math.Round(beforetax, 3).ToString();
-                txttotaltax.Text = Math.Round(taxes,3).ToString();
+                txttotaltax.Text = Math.Round(taxes, 3).ToString();
                 txtaftertax.Text = Math.Round(aftertax, 3).ToString();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("حدث خطأ أثناء البحث: " + ex.Message, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
         }
         private void Printall()
         {

@@ -28,8 +28,16 @@ namespace sales_buy
           }
         private void frm_return_Load(object sender, EventArgs e)
         {
-          
-            kolhom();
+            //dgvreturn.Visible = true;
+            //dgvReturnsList.Visible = false;
+            //kolhom();
+            dgvreturn.Visible = true;
+            dgvReturnsList.Visible = false;
+            btnBack.Visible = false;
+
+            dtpfrom.Value = DateTime.Today.AddMonths(-1);
+            dtpto.Value = DateTime.Today;
+
         }
         private void SaleReturn()
         {
@@ -1136,6 +1144,125 @@ namespace sales_buy
                     catch (Exception) { }
                 }
             }
+        }
+
+
+    
+
+  
+
+     
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            dgvReturnsList.Visible = false;
+            dgvreturn.Visible = true;
+            btnBack.Visible = false;
+        }
+
+        private void btnShowSaleReturns_Click_2(object sender, EventArgs e)
+        {
+            //dgvreturn.Visible = false;
+            //dgvReturnsList.Visible = true;
+
+            //btnBack.Visible = true;
+            //string fromDate = dtpfrom.Value.ToString("yyyy/MM/dd");
+            //string toDate = dtpto.Value.ToString("yyyy/MM/dd");
+
+            //DataTable dt = new DataTable();
+
+            //dt = db.readData($@"
+            //SELECT 
+            //    r.Order_ID        AS 'رقم العملية',
+            //    r.Order_Date      AS 'تاريخ العملية',
+            //    rd.Cust_Name      AS 'اسم العميل',
+            //    rd.Pro_Name       AS 'الصنف',
+            //    rd.Qty            AS 'الكمية',
+            //    rd.Unit_Name      AS 'الوحدة',
+            //    rd.price          AS 'السعر',
+            //    rd.tax_Value      AS 'الضريبة',
+            //    rd.Price_tax      AS 'السعر بعد الضريبة',
+            //    rd.total          AS 'الإجمالي'
+            //FROM Returnes r
+            //INNER JOIN Returnes_Detalies rd ON r.Order_ID = rd.Order_ID
+            //WHERE r.Order_Type = N'مرتجعات مبيعات'
+            //AND CONVERT(date, r.Order_Date, 111) 
+            //    BETWEEN CONVERT(date, '{fromDate}', 111)
+            //    AND CONVERT(date, '{toDate}', 111)
+            //ORDER BY r.Order_ID DESC
+            //", "");
+
+            //dgvReturnsList.DataSource = dt;
+            LoadReturns("مرتجعات مبيعات");
+
+        }
+        private void LoadReturns(string returnType)
+        {
+            dgvreturn.Visible = false;
+            dgvReturnsList.Visible = true;
+            btnBack.Visible = true;
+
+            string fromDate = dtpfrom.Value.ToString("yyyy/MM/dd");
+            string toDate = dtpto.Value.ToString("yyyy/MM/dd");
+
+            string sql;
+
+            if (returnType == "مرتجعات مبيعات")
+            {
+                sql = $@"
+SELECT 
+    r.Order_ID        AS 'رقم العملية',
+    r.Order_Date      AS 'تاريخ العملية',
+    rd.Cust_Name      AS 'اسم العميل',
+    rd.Pro_Name       AS 'الصنف',
+    rd.Qty            AS 'الكمية',
+    rd.Unit_Name      AS 'الوحدة',
+    rd.price          AS 'السعر',
+    rd.tax_Value      AS 'الضريبة',
+    rd.Price_tax      AS 'السعر بعد الضريبة',
+    rd.total          AS 'الإجمالي'
+FROM Returnes r
+INNER JOIN Returnes_Detalies rd ON r.Order_ID = rd.Order_ID
+WHERE r.Order_Type = N'مرتجعات مبيعات'
+AND CONVERT(date, r.Order_Date, 111) 
+    BETWEEN CONVERT(date, '{fromDate}', 111)
+    AND CONVERT(date, '{toDate}', 111)
+ORDER BY r.Order_ID DESC";
+            }
+            else
+            {
+                sql = $@"
+SELECT 
+    r.Order_ID        AS 'رقم العملية',
+    r.Order_Date      AS 'تاريخ العملية',
+    rd.Sup_Name       AS 'اسم المورد',
+    rd.Pro_Name       AS 'الصنف',
+    rd.Qty            AS 'الكمية',
+    rd.Unit_Name      AS 'الوحدة',
+    rd.price          AS 'السعر',
+    rd.tax_Value      AS 'الضريبة',
+    rd.Price_tax      AS 'السعر بعد الضريبة',
+    rd.total          AS 'الإجمالي'
+FROM Returnes r
+INNER JOIN Returnes_Detalies rd ON r.Order_ID = rd.Order_ID
+WHERE r.Order_Type = N'مرتجعات مشتريات'
+AND CONVERT(date, r.Order_Date, 111) 
+    BETWEEN CONVERT(date, '{fromDate}', 111)
+    AND CONVERT(date, '{toDate}', 111)
+ORDER BY r.Order_ID DESC";
+            }
+
+            dgvReturnsList.DataSource = db.readData(sql, "");
+        }
+
+        private void btnShowSaleReturns_Click(object sender, EventArgs e)
+        {
+            LoadReturns("مرتجعات مبيعات");
+        }
+
+        private void btnShowBuyReturns_Click(object sender, EventArgs e)
+        {
+            LoadReturns("مرتجعات مشتريات");
         }
     }
 }

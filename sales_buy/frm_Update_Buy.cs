@@ -8,6 +8,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
+using System.Data.SqlClient;
 
 namespace sales_buy
 {
@@ -94,116 +95,96 @@ namespace sales_buy
         }
         public void show()
         {
-            //Console.WriteLine("show() called at " + DateTime.Now);
-            //tbl.Clear();
-            //tbl = db.readData("select * from Buy where Order_ID=" + txtId.Text + "", "");
-            //if (tbl.Rows.Count <= 0)
-            //{
-            //    MessageBox.Show("هذة الشاشة لا يوجد بها بيانات");
-
-            //}
-            //else
-            //{
-            //    try
-            //    {
-            //        dtpdate.Text = tbl.Rows[row][1].ToString();
-            //        cbxmoard.SelectedValue = Convert.ToDecimal(tbl.Rows[row][2]);
-
-
-            //    }
-            //    catch (Exception) { }
-
-            //}
-            //try
-            //{
-            //    DataTable tbldetailes = new DataTable();
-            //    tbldetailes.Clear();
-            //    DataTable tblitems = new DataTable();
-            //    tblitems.Clear();
-
-            //    tbldetailes = db.readData("select * from Buy_Detalies where Order_ID=" + txtId.Text + "", "");
-            //    //tbl.Rows.Clear();
-            //    if (tbldetailes.Rows.Count >= 1)
-            //    {
-
-            //        foreach (DataRow row in tbldetailes.Rows)
-            //        {
-            //            // Add new row
-            //            dgvSaleUpdate.Rows.Add();
-            //            int indexrow = dgvSaleUpdate.Rows.Count - 1;
-
-            //            // Assign values to the row cells before querying the database
-            //            dgvSaleUpdate.Rows[indexrow].Cells[0].Value = row[2]; // Assuming row[2] is Pro_ID
-
-            //            // Fetch data from database based on Pro_ID
-            //            string productName = db.readData("select Pro_Name from Products where Pro_ID=" + dgvSaleUpdate.Rows[indexrow].Cells[0].Value + "", "").Rows[0][0].ToString();
-
-            //            // Assign other values to the DataGridView cells
-            //            dgvSaleUpdate.Rows[indexrow].Cells[1].Value = productName;
-
-            //            dgvSaleUpdate.Rows[indexrow].Cells[2].Value = row[14];
-
-            //            dgvSaleUpdate.Rows[indexrow].Cells[3].Value = row[4];
-            //            dgvSaleUpdate.Rows[indexrow].Cells[4].Value = row[13];
-            //            dgvSaleUpdate.Rows[indexrow].Cells[5].Value = row[7];
-            //            dgvSaleUpdate.Rows[indexrow].Cells[6].Value = row[8];
-            //            //dgvSaleUpdate.Rows[indexrow].Cells[7].Value = row[13];
-            //        }
-            //    }
-            //    else
-            //    {
-
-            //    }
-            //}
-            //catch (Exception ex) { MessageBox.Show($"خطأ في عرض البيانات: {ex.Message}"); }
             dgvSaleUpdate.DataSource = null;
             dgvSaleUpdate.Rows.Clear();
             dgvSaleUpdate.Refresh();
 
-            tbl = db.readData("select * from Buy where Order_ID=" + txtId.Text + "", "");
+            // =========================
+            // 1) جلب رأس الفاتورة
+            // =========================
+            DataTable tblHead = db.readData(
+                "SELECT Order_ID, [Date], Sup_ID FROM Buy WHERE Order_ID = " + txtId.Text,
+                ""
+            );
 
-            if (tbl.Rows.Count == 0)
+            if (tblHead.Rows.Count == 0)
             {
-                MessageBox.Show("هذة الشاشة لا يوجد بها بيانات");
+                MessageBox.Show("لا توجد فاتورة بهذا الرقم");
                 return;
             }
 
             try
             {
-                // استخدم أول صف مباشرة
-                dtpdate.Text = tbl.Rows[0][1].ToString();
-                cbxmoard.SelectedValue = Convert.ToDecimal(tbl.Rows[0][2]);
+                dtpdate.Text = tblHead.Rows[0]["Date"].ToString();
+                cbxmoard.SelectedValue = tblHead.Rows[0]["Sup_ID"];
             }
             catch (Exception ex)
             {
-                MessageBox.Show("خطأ في تحميل الرأس: " + ex.Message);
+                MessageBox.Show("خطأ في تحميل رأس الفاتورة: " + ex.Message);
+                return;
             }
 
+            // =========================
+            // 2) جلب التفاصيل + اسم الصنف مرة واحدة
+            // =========================
+            DataTable tblDetails = db.readData(@"
+        SELECT
+            d.Pro_ID,
+            p.Pro_Name,
+            d.Unit_Name,
+            d.Qty,
+            d.[Price _Tax],
+            d.discount,
+            d.total
+        FROM Buy_Detalies d
+        INNER JOIN Products p ON p.Pro_ID = d.Pro_ID
+        WHERE d.Order_ID = " + txtId.Text,
+                ""
+            );
+
+            dgvSaleUpdate.Rows.Clear();
+
+            foreach (DataRow row in tblDetails.Rows)
+            {
+                int index = dgvSaleUpdate.Rows.Add();
+
+                dgvSaleUpdate.Rows[index].Cells[0].Value = row["Pro_ID"];
+                dgvSaleUpdate.Rows[index].Cells[1].Value = row["Pro_Name"];
+                dgvSaleUpdate.Rows[index].Cells[2].Value = row["Unit_Name"];
+                dgvSaleUpdate.Rows[index].Cells[3].Value = row["Qty"];
+                dgvSaleUpdate.Rows[index].Cells[4].Value = row["Price _Tax"];
+                dgvSaleUpdate.Rows[index].Cells[5].Value = row["discount"];
+
+                decimal qty = Convert.ToDecimal(row["Qty"]);
+                decimal priceTax = Convert.ToDecimal(row["Price _Tax"]);
+                decimal discount = Convert.ToDecimal(row["discount"]);
+
+                decimal lineTotal = (qty * priceTax) - discount;
+                dgvSaleUpdate.Rows[index].Cells[6].Value = Math.Round(lineTotal, 3);
+
+            }
+
+            // =========================
+            // 3) تحديث الإجمالي
+            // =========================
             try
             {
-                DataTable tbldetailes = db.readData("select * from Buy_Detalies where Order_ID=" + txtId.Text + "", "");
-                dgvSaleUpdate.Rows.Clear();
-
-                foreach (DataRow row in tbldetailes.Rows)
+                decimal total = 0;
+                foreach (DataGridViewRow r in dgvSaleUpdate.Rows)
                 {
-                    int index = dgvSaleUpdate.Rows.Add();
-                    dgvSaleUpdate.Rows[index].Cells[0].Value = row[2];
+                    if (r.IsNewRow) continue;
+                    if (r.Cells[6].Value == null) continue;
 
-                    string productName = db.readData("select Pro_Name from Products where Pro_ID=" + row[2], "").Rows[0][0].ToString();
-                    dgvSaleUpdate.Rows[index].Cells[1].Value = productName;
-                    dgvSaleUpdate.Rows[index].Cells[2].Value = row[14];
-                    dgvSaleUpdate.Rows[index].Cells[3].Value = row[4];
-                    dgvSaleUpdate.Rows[index].Cells[4].Value = row[13];
-                    dgvSaleUpdate.Rows[index].Cells[5].Value = row[7];
-                    dgvSaleUpdate.Rows[index].Cells[6].Value = row[8];
+                    total += Convert.ToDecimal(r.Cells[6].Value);
                 }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("خطأ في عرض التفاصيل: " + ex.Message);
-            }
 
+                txttotal.Text = Math.Round(total, 2).ToString();
+                label7.Text = dgvSaleUpdate.Rows.Count.ToString();
+            }
+            catch { }
+            RecalculateTotals();
         }
+
 
         private void txtbarcod_KeyDown(object sender, KeyEventArgs e)
         {
@@ -244,15 +225,14 @@ namespace sales_buy
                     disc += Convert.ToDecimal(dgvSaleUpdate.Rows[i].Cells[5].Value);
                     totbefor += Convert.ToDecimal(dgvSaleUpdate.Rows[i].Cells[4].Value) * Convert.ToDecimal(dgvSaleUpdate.Rows[i].Cells[3].Value);
                 }
-                //dgvBuy.ClearSelection();
-                //dgvBuy.FirstDisplayedScrollingRowIndex = dgvBuy.Rows.Count - 1;
-                //dgvBuy.Rows[dgvBuy.Rows.Count - 1].Selected = true;
+               
                 txttotal.Text = Math.Round(Totalorder, 2).ToString();
                 label7.Text = (dgvSaleUpdate.Rows.Count).ToString();
 
 
             }
             catch (Exception) { }
+            RecalculateTotals();
         }
 
         private void btndelete_Click(object sender, EventArgs e)
@@ -312,9 +292,9 @@ namespace sales_buy
                     if (Properties.Settings.Default.checkbutton == true)
                     {
 
-                        string d = dtpdate.Value.ToString("yyyy/MM/dd");
+                       string d = dtpdate.Value.ToString("yyyy/MM/dd");
                         decimal pricebefortax = 0, taxvalue = 0, tax = 0, motgaire = 0, debit = 0, credit = 0, balance = 0, priceaftertax = 0, realqty = 0, totaltax = 0, totalbefortax = 0, magmoebefortax = 0, magmoetaxx = 0, magmoe = 0;
-                       
+
 
                         db.excutData("insert into Buy values(" + txtId.Text + ",N'" + d + "'," + cbxmoard.SelectedValue + ")", "");
 
@@ -383,9 +363,7 @@ namespace sales_buy
 
 
 
-                        //txtbefortax.Text =Math.Round( magmoebefortax ,2).ToString();
-                        //txt16.Text =Math.Round( magmoetaxx ,2).ToString();
-
+                     
                        
                     }
                    
@@ -467,7 +445,7 @@ namespace sales_buy
                     dgvSaleUpdate.Rows[rowindex].Cells[5].Value = discount;
                     dgvSaleUpdate.Rows[rowindex].Cells[6].Value = Math.Round(total, 2).ToString();
 
-                    //dgvSaleUpdate.Rows[rowindex].Cells[7].Value = Convert.ToDecimal(notax);
+                 
 
                 }
                 catch (Exception) { }
@@ -508,9 +486,7 @@ namespace sales_buy
                     Totalorder += Convert.ToDecimal(dgvSaleUpdate.Rows[i].Cells[6].Value);
 
                 }
-                //dgvBuy.ClearSelection();
-                //dgvBuy.FirstDisplayedScrollingRowIndex = dgvBuy.Rows.Count - 1;
-                //dgvBuy.Rows[dgvBuy.Rows.Count - 1].Selected = true;
+               
                 txttotal.Text = Math.Round(Totalorder, 2).ToString();
                 label7.Text = (dgvSaleUpdate.Rows.Count).ToString();
 
@@ -519,82 +495,57 @@ namespace sales_buy
         }
         private void UpdatQty()
         {
-
-            //if (dgvSaleUpdate.Rows.Count >= 1)
-            //{
-
-
-
-            //    int index = dgvSaleUpdate.SelectedRows[0].Index;
-            //    Properties.Settings.Default.ItemQty = Convert.ToDecimal(dgvSaleUpdate.Rows[index].Cells[3].Value);
-            //    Properties.Settings.Default.ItemSalePriceTax = Convert.ToDecimal(dgvSaleUpdate.Rows[index].Cells[4].Value);
-            //    Properties.Settings.Default.ItemDiscount = Convert.ToDecimal(dgvSaleUpdate.Rows[index].Cells[5].Value);
-
-            //    Properties.Settings.Default.ItemUnit = Convert.ToString(dgvSaleUpdate.Rows[index].Cells[2].Value);
-            //    Properties.Settings.Default.Pro_ID = Convert.ToInt32(dgvSaleUpdate.Rows[index].Cells[0].Value);
-            //    Properties.Settings.Default.Save();
-            //    frm_updateQtyBuy frm = new frm_updateQtyBuy();
-            //    frm.ShowDialog();
-            //}
-
             if (dgvSaleUpdate.SelectedRows.Count == 0) return;
 
             int index = dgvSaleUpdate.SelectedRows[0].Index;
 
-            // التحقق الآمن للكمية
-            if (decimal.TryParse(dgvSaleUpdate.Rows[index].Cells[3].Value?.ToString(), out decimal qty))
-            {
-                Properties.Settings.Default.ItemQty = qty;
-            }
-            else
-            {
-                Properties.Settings.Default.ItemQty = 0;
-            }
+            // ===== 1) تمرير القيم الحالية للفورم =====
+            decimal.TryParse(dgvSaleUpdate.Rows[index].Cells[3].Value?.ToString(), out decimal qty);
+            decimal.TryParse(dgvSaleUpdate.Rows[index].Cells[4].Value?.ToString(), out decimal price);
+            decimal.TryParse(dgvSaleUpdate.Rows[index].Cells[5].Value?.ToString(), out decimal discount);
+            int.TryParse(dgvSaleUpdate.Rows[index].Cells[0].Value?.ToString(), out int proId);
 
-            // التحقق الآمن للسعر
-            if (decimal.TryParse(dgvSaleUpdate.Rows[index].Cells[4].Value?.ToString(), out decimal price))
-            {
-                Properties.Settings.Default.ItemSalePriceTax = price;
-            }
-            else
-            {
-                Properties.Settings.Default.ItemSalePriceTax = 0;
-            }
-
-            // التحقق الآمن للخصم
-            if (decimal.TryParse(dgvSaleUpdate.Rows[index].Cells[5].Value?.ToString(), out decimal discount))
-            {
-                Properties.Settings.Default.ItemDiscount = discount;
-            }
-            else
-            {
-                Properties.Settings.Default.ItemDiscount = 0;
-            }
-
-            // القيم النصية
+            Properties.Settings.Default.ItemQty = qty;
+            Properties.Settings.Default.ItemSalePriceTax = price;
+            Properties.Settings.Default.ItemDiscount = discount;
             Properties.Settings.Default.ItemUnit = dgvSaleUpdate.Rows[index].Cells[2].Value?.ToString() ?? "";
-
-            // التحقق الآمن لـ ID
-            if (int.TryParse(dgvSaleUpdate.Rows[index].Cells[0].Value?.ToString(), out int proId))
-            {
-                Properties.Settings.Default.Pro_ID = proId;
-            }
-            else
-            {
-                Properties.Settings.Default.Pro_ID = 0;
-            }
-
+            Properties.Settings.Default.Pro_ID = proId;
             Properties.Settings.Default.Save();
+
+            // ===== 2) فتح فورم التعديل =====
             frm_updateQtyBuy frm = new frm_updateQtyBuy();
             frm.ShowDialog();
+
+            // 🔴 إذا أغلق بدون حفظ (إن وجد عندك هذا العلم)
+            if (!Properties.Settings.Default.checkbutton)
+                return;
+
+            // ===== 3) إعادة القيم المعدلة إلى السطر =====
+            dgvSaleUpdate.Rows[index].Cells[2].Value = Properties.Settings.Default.ItemUnit;
+            dgvSaleUpdate.Rows[index].Cells[3].Value = Properties.Settings.Default.ItemQty;
+            dgvSaleUpdate.Rows[index].Cells[4].Value = Properties.Settings.Default.ItemSalePriceTax;
+            dgvSaleUpdate.Rows[index].Cells[5].Value = Properties.Settings.Default.ItemDiscount;
+
+            // ===== 4) إعادة حساب مجموع السطر =====
+            decimal newQty = Properties.Settings.Default.ItemQty;
+            decimal newPrice = Properties.Settings.Default.ItemSalePriceTax;
+            decimal newDiscount = Properties.Settings.Default.ItemDiscount;
+
+            decimal lineTotal = (newQty * newPrice) - newDiscount;
+            dgvSaleUpdate.Rows[index].Cells[6].Value = Math.Round(lineTotal, 3);
+
+            // ===== 5) إعادة حساب إجمالي الفاتورة =====
+            RecalculateTotals();
         }
+
 
         private void frm_Update_Buy_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.F12)
             {
-
-                payorder();
+                RebuildAccounting(Convert.ToInt32(txtId.Text));
+                MessageBox.Show("تم حفظ التعديلات وترحيلها بنجاح ✅");
+              
 
             }
             else if (e.KeyCode == Keys.F11)
@@ -616,5 +567,97 @@ namespace sales_buy
             }
         }
 
+        private void dgvSaleUpdate_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            try
+            {
+                int rowIndex = e.RowIndex;
+
+                int orderId = Convert.ToInt32(txtId.Text);
+                int proId = Convert.ToInt32(dgvSaleUpdate.Rows[rowIndex].Cells[0].Value);
+
+                decimal qty = Convert.ToDecimal(dgvSaleUpdate.Rows[rowIndex].Cells[3].Value);
+                decimal priceTax = Convert.ToDecimal(dgvSaleUpdate.Rows[rowIndex].Cells[4].Value);
+                decimal discount = Convert.ToDecimal(dgvSaleUpdate.Rows[rowIndex].Cells[5].Value);
+
+                // حساب الإجمالي للسطر
+                decimal total = (qty * priceTax) - discount;
+                dgvSaleUpdate.Rows[rowIndex].Cells[6].Value = Math.Round(total, 3);
+
+                // تحديث السطر في قاعدة البيانات
+                db.excutData(@"
+            UPDATE Buy_Detalies
+            SET 
+                Qty = " + qty + @",
+                [Price _Tax] = " + priceTax + @",
+                discount = " + discount + @",
+                total = " + total + @"
+            WHERE Order_ID = " + orderId + @" 
+              AND Pro_ID = " + proId, ""
+                );
+
+                // إعادة حساب الإجمالي العام
+                RecalculateTotals();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("خطأ أثناء تعديل السطر: " + ex.Message);
+            }
+        }
+
+        private void RecalculateTotals()
+        {
+            decimal sum = 0;
+
+            foreach (DataGridViewRow r in dgvSaleUpdate.Rows)
+            {
+                if (r.IsNewRow) continue;
+                sum += Convert.ToDecimal(r.Cells[6].Value);
+            }
+
+            txttotal.Text = Math.Round(sum, 3).ToString();
+            label7.Text = dgvSaleUpdate.Rows.Count.ToString();
+        }
+        private void RebuildAccounting(int orderId)
+        {
+            // حذف القديم
+            db.excutData("DELETE FROM DEPARTMENT WHERE Order_ID = " + orderId, "");
+            db.excutData("DELETE FROM Taxes_Report WHERE Order_Num = " + orderId, "");
+
+            // إعادة حساب من Buy_Detalies
+            DataTable dt = db.readData(@"
+        SELECT 
+            SUM(total) AS TotalInvoice,
+            SUM(tax_Value) AS TotalTax
+        FROM Buy_Detalies
+        WHERE Order_ID = " + orderId, ""
+            );
+
+            decimal total = Convert.ToDecimal(dt.Rows[0]["TotalInvoice"]);
+            decimal tax = Convert.ToDecimal(dt.Rows[0]["TotalTax"]);
+
+            string d = dtpdate.Value.ToString("yyyy/MM/dd");
+            string type = "فاتورة مشتريات";
+
+            // Department
+            db.excutData(@"
+        INSERT INTO DEPARTMENT
+        (Order_ID, Order_Type, Sup_ID, Cust_ID, Date, Credit, Debit, Balance)
+        VALUES
+        (" + orderId + @", N'" + type + @"', " + cbxmoard.SelectedValue + @", 0,
+         N'" + d + @"', " + total + ", 0, 0) ", "");
+        
+    // Taxes
+            db.excutData(@"
+        INSERT INTO Taxes_Report
+        (Order_Num, Order_Type, Order_Date, Sup_Name, Total_Order, Total_Tax, Total_Aftertax)
+        VALUES
+        (" + orderId + @", N'" + type + @"', N'" + d + @"',
+         N'" + cbxmoard.Text + @"', " + (total - tax) + ", " + tax + ", " + total + ") ", "");
+}
+
     }
-    }
+}

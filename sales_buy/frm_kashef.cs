@@ -8,7 +8,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
-
+using System.Data.SqlClient;
 
 namespace sales_buy
 {
@@ -183,6 +183,11 @@ namespace sales_buy
                 tbl = db.readData(query, "");
                 dgvBuy.DataSource = tbl;
 
+
+
+
+
+
                 //ضبط أعمدة DataGridView
                 if (dgvBuy.Columns.Count >= 6)
                 {
@@ -192,6 +197,7 @@ namespace sales_buy
                     dgvBuy.Columns[3].FillWeight = 100;  // التاريخ
                     dgvBuy.Columns[4].FillWeight = 100;  // مدين
                     dgvBuy.Columns[5].FillWeight = 100;  // دائن
+                   
                 }
 
                 // محاذاة كل الأعمدة مركزية
@@ -449,24 +455,7 @@ namespace sales_buy
 
         private void dtpdate_ValueChanged(object sender, EventArgs e)
         {
-            //decimal deb = 0, cred = 0;
-            //tbl.Clear();
-            //string date1;
-            //string date2;
-            //string date3;
-            //date3 = dtpbefore.Value.ToString("yyyy/MM/dd");
-            //date1 = dtpdate.Value.ToString("yyyy/MM/dd");
-            //date2 = dtpto.Value.ToString("yyyy/MM/dd");
-          
-            //tbl = db.readData("SELECT DEPARTMENT.order_id as'رقم الفاتورة', DEPARTMENT.order_type as'النوع',DEPARTMENT.DATE as'التاريخ', ISNULL(DEPARTMENT.debit, 0) AS 'مدين',ISNULL(DEPARTMENT.credit, 0) AS 'دائن' FROM dbo.DEPARTMENT JOIN  Kolhom ON (DEPARTMENT.cust_id = Kolhom.Kol_ID OR DEPARTMENT.sup_id = Kolhom.Kol_ID)WHERE Kolhom.Kol_Name= N'" + cbxmoard.Text + "' and convert(date,Date, 111 )between '" + date3 + "' and '" + date1 + "' ", "");
-            //dgvBuy.DataSource = tbl;
-            //for (int i = 0; i <= dgvBuy.Rows.Count - 1; i++)
-            //{
-            //    cred += Convert.ToDecimal(dgvBuy.Rows[i].Cells[3].Value);
-            //    deb += Convert.ToDecimal(dgvBuy.Rows[i].Cells[4].Value);
-            //}
-
-            //label7.Text = (cred - deb).ToString();
+           
         }
     }
 }

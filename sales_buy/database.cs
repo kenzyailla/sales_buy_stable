@@ -14,7 +14,6 @@ namespace sales_buy
 {
      class database
     {
-       // SqlConnection conn = new SqlConnection(@"Data Source=.;Initial Catalog=kenzy_system;Integrated Security=True");
         SqlConnection conn = new SqlConnection(@"Data Source=.\SQLEXPRESS;Initial Catalog=kenzy_system;Integrated Security=True");
         SqlCommand cmd = new SqlCommand();
         SqlTransaction transaction; // تم تعريف المتغير هنا كعضو في الكلاس
@@ -166,6 +165,62 @@ namespace sales_buy
             }
             return result;
         }
+
+        public DataTable ReadDataSafe(string query, List<SqlParameter> parameters)
+        {
+            DataTable tbl = new DataTable();
+            using (SqlConnection con = new SqlConnection(ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.AddRange(parameters.ToArray());
+                con.Open();
+                tbl.Load(cmd.ExecuteReader());
+            }
+            return tbl;
+        }
+
+        public int ExecuteSafe(string query, List<SqlParameter> parameters)
+        {
+            using (SqlConnection con = new SqlConnection(ConnectionString))
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.AddRange(parameters.ToArray());
+                con.Open();
+                return cmd.ExecuteNonQuery();
+            }
+        }
+        public int ExecuteSafe(
+    string query,
+    List<SqlParameter> parameters,
+    SqlConnection con,
+    SqlTransaction trans
+)
+        {
+            using (SqlCommand cmd = new SqlCommand(query, con, trans))
+            {
+                cmd.Parameters.AddRange(parameters.ToArray());
+                return cmd.ExecuteNonQuery();
+            }
+        }
+        public DataTable ReadDataSafe(
+    string query,
+    List<SqlParameter> parameters,
+    SqlConnection con,
+    SqlTransaction trans
+)
+        {
+            DataTable tbl = new DataTable();
+
+            using (SqlCommand cmd = new SqlCommand(query, con, trans))
+            {
+                cmd.Parameters.AddRange(parameters.ToArray());
+                tbl.Load(cmd.ExecuteReader());
+            }
+
+            return tbl;
+        }
+
+
     }
 }
 

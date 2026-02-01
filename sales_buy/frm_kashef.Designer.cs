@@ -72,7 +72,7 @@
             this.cbxmoard.FormattingEnabled = true;
             this.cbxmoard.Location = new System.Drawing.Point(498, 56);
             this.cbxmoard.Name = "cbxmoard";
-            this.cbxmoard.Size = new System.Drawing.Size(319, 39);
+            this.cbxmoard.Size = new System.Drawing.Size(319, 42);
             this.cbxmoard.TabIndex = 103;
             this.cbxmoard.SelectedIndexChanged += new System.EventHandler(this.cbxmoard_SelectedIndexChanged);
             this.cbxmoard.SelectionChangeCommitted += new System.EventHandler(this.cbxmoard_SelectionChangeCommitted);
@@ -111,7 +111,7 @@
             this.label3.ForeColor = System.Drawing.Color.Teal;
             this.label3.Location = new System.Drawing.Point(262, 60);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(104, 28);
+            this.label3.Size = new System.Drawing.Size(105, 33);
             this.label3.TabIndex = 109;
             this.label3.Text = "نهاية الفترة";
             // 
@@ -122,7 +122,7 @@
             this.label1.ForeColor = System.Drawing.Color.Teal;
             this.label1.Location = new System.Drawing.Point(34, 60);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(100, 28);
+            this.label1.Size = new System.Drawing.Size(100, 33);
             this.label1.TabIndex = 110;
             this.label1.Text = "بداية الفترة";
             // 
@@ -133,7 +133,7 @@
             this.label2.ForeColor = System.Drawing.Color.Teal;
             this.label2.Location = new System.Drawing.Point(787, 654);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(67, 32);
+            this.label2.Size = new System.Drawing.Size(71, 37);
             this.label2.TabIndex = 111;
             this.label2.Text = "الرصيد";
             // 
@@ -144,7 +144,7 @@
             this.label4.ForeColor = System.Drawing.Color.Teal;
             this.label4.Location = new System.Drawing.Point(504, 657);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(111, 32);
+            this.label4.Size = new System.Drawing.Size(113, 37);
             this.label4.TabIndex = 113;
             this.label4.Text = "مجموع دائن";
             // 
@@ -163,7 +163,7 @@
             this.label5.ForeColor = System.Drawing.Color.Teal;
             this.label5.Location = new System.Drawing.Point(251, 654);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(117, 32);
+            this.label5.Size = new System.Drawing.Size(119, 37);
             this.label5.TabIndex = 115;
             this.label5.Text = "مجموع مدين";
             // 
@@ -182,7 +182,7 @@
             this.label6.ForeColor = System.Drawing.Color.Blue;
             this.label6.Location = new System.Drawing.Point(320, -7);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(235, 32);
+            this.label6.Size = new System.Drawing.Size(237, 37);
             this.label6.TabIndex = 116;
             this.label6.Text = "كشف حساب في فترة محددة";
             // 
@@ -229,7 +229,7 @@
             this.label7.ForeColor = System.Drawing.Color.Red;
             this.label7.Location = new System.Drawing.Point(883, 20);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(84, 28);
+            this.label7.Size = new System.Drawing.Size(63, 33);
             this.label7.TabIndex = 146;
             this.label7.Text = "............";
             // 
@@ -240,7 +240,7 @@
             this.label8.ForeColor = System.Drawing.Color.Red;
             this.label8.Location = new System.Drawing.Point(793, 20);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(94, 28);
+            this.label8.Size = new System.Drawing.Size(98, 33);
             this.label8.TabIndex = 147;
             this.label8.Text = "رصيد سابق";
             // 

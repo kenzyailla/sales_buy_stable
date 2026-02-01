@@ -70,7 +70,7 @@
             this.rbtnzero.ForeColor = System.Drawing.Color.Blue;
             this.rbtnzero.Location = new System.Drawing.Point(556, 116);
             this.rbtnzero.Name = "rbtnzero";
-            this.rbtnzero.Size = new System.Drawing.Size(219, 36);
+            this.rbtnzero.Size = new System.Drawing.Size(221, 41);
             this.rbtnzero.TabIndex = 214;
             this.rbtnzero.Text = "فاتورة معفاة من الضريبة";
             this.rbtnzero.UseVisualStyleBackColor = true;
@@ -112,6 +112,7 @@
             this.dgvSaleUpdate.Size = new System.Drawing.Size(1065, 440);
             this.dgvSaleUpdate.TabIndex = 200;
             this.dgvSaleUpdate.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSaleUpdate_CellClick);
+            this.dgvSaleUpdate.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSaleUpdate_CellEndEdit);
             this.dgvSaleUpdate.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSaleUpdate_CellValueChanged);
             // 
             // Column1
@@ -167,7 +168,7 @@
             this.cbxitem.FormattingEnabled = true;
             this.cbxitem.Location = new System.Drawing.Point(378, 70);
             this.cbxitem.Name = "cbxitem";
-            this.cbxitem.Size = new System.Drawing.Size(201, 40);
+            this.cbxitem.Size = new System.Drawing.Size(201, 45);
             this.cbxitem.TabIndex = 199;
             // 
             // cbxmoard
@@ -175,7 +176,7 @@
             this.cbxmoard.FormattingEnabled = true;
             this.cbxmoard.Location = new System.Drawing.Point(290, 32);
             this.cbxmoard.Name = "cbxmoard";
-            this.cbxmoard.Size = new System.Drawing.Size(289, 40);
+            this.cbxmoard.Size = new System.Drawing.Size(289, 45);
             this.cbxmoard.TabIndex = 198;
             this.cbxmoard.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cbxmoard_KeyDown);
             // 
@@ -186,7 +187,7 @@
             this.rdbagel.ForeColor = System.Drawing.Color.Red;
             this.rdbagel.Location = new System.Drawing.Point(378, 117);
             this.rdbagel.Name = "rdbagel";
-            this.rdbagel.Size = new System.Drawing.Size(119, 36);
+            this.rdbagel.Size = new System.Drawing.Size(121, 41);
             this.rdbagel.TabIndex = 197;
             this.rdbagel.TabStop = true;
             this.rdbagel.Text = "فاتورة ذمم";
@@ -198,7 +199,7 @@
             this.rdbcash.ForeColor = System.Drawing.Color.Red;
             this.rdbcash.Location = new System.Drawing.Point(179, 116);
             this.rdbcash.Name = "rdbcash";
-            this.rdbcash.Size = new System.Drawing.Size(129, 36);
+            this.rdbcash.Size = new System.Drawing.Size(131, 41);
             this.rdbcash.TabIndex = 196;
             this.rdbcash.Text = "فاتورة نقدية";
             this.rdbcash.UseVisualStyleBackColor = true;

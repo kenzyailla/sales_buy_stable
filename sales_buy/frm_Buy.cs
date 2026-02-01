@@ -8,6 +8,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
+using System.Data.SqlClient;
 
 namespace sales_buy
 {
@@ -284,31 +285,7 @@ namespace sales_buy
         }
         private void btndelete_Click(object sender, EventArgs e)
         {
-            //if (dgvBuy.Rows.Count >= 1)
-            //{
-            //    int index = dgvBuy.SelectedRows[0].Index;
-            //    dgvBuy.Rows.RemoveAt(index);
-            //    if (dgvBuy.Rows.Count <= 0)
-            //    {
-            //        txttotal.Text = "0";
-            //    }
-
-            //    try
-            //    {
-            //        decimal mag = 0;
-            //        for (int i = 0; i <= dgvBuy.Rows.Count - 1; i++)
-            //        {
-            //            mag += Convert.ToDecimal(dgvBuy.Rows[i].Cells[6].Value);
-            //            dgvBuy.ClearSelection();
-            //            dgvBuy.FirstDisplayedScrollingRowIndex = dgvBuy.Rows.Count - 1;
-            //            dgvBuy.Rows[dgvBuy.Rows.Count - 1].Selected = true;
-            //        }
-            //        txttotal.Text = Math.Round(mag, 2).ToString();
-            //        label7.Text = (dgvBuy.Rows.Count).ToString();
-            //        حسابالمجاميعمنالمواد();
-            //    }
-            //    catch (Exception) { }
-            //}
+            
             if (dgvBuy.Rows.Count >= 1 && dgvBuy.SelectedRows.Count > 0)
             {
                 int index = dgvBuy.SelectedRows[0].Index;
@@ -362,208 +339,7 @@ namespace sales_buy
             db.excutData("insert into Stock_Pull (Stock_ID,Money,Date,Name,Type)values(" + stock_id + "," + txttotal.Text + ",N'" + d + "',N'" + cbxmoard.Text + "',N'مشترى فاتورة نقدي')", "");
 
         }
-        //private void day1()
-        //{
-        //    try
-        //    {
-        //        decimal kadno = 0;
-        //        DataTable tblkad = new DataTable();
-        //        tblkad.Clear();
-
-        //        tblkad = db.readData("SELECT ISNULL(MAX(J_No) + 1, 1) FROM Tbl_Jornal", "");
-
-        //        if (tblkad.Rows.Count > 0 && tblkad.Rows[0][0] != DBNull.Value)
-        //        {
-        //            kadno = Convert.ToDecimal(tblkad.Rows[0][0]);
-        //        }
-        //        else
-        //        {
-        //            kadno = 1;
-        //        }
-
-        //        string dd = dtpangel.Value.ToString("yyyy/MM/dd");
-        //        txtkad.Text = kadno.ToString();
-        //        string not = rdbcash.Text + " / " + "سند قيد" + " / " + Convert.ToString(txtId.Text);
-
-        //        // حساب القيم الفعلية بدلاً من استخدام الصفر
-        //        decimal totalBeforeTax = string.IsNullOrEmpty(txtbefortax.Text) ? 0 : Convert.ToDecimal(txtbefortax.Text);
-        //        decimal totalTax = string.IsNullOrEmpty(txt16.Text) ? 0 : Convert.ToDecimal(txt16.Text);
-        //        decimal totalAfterTax = string.IsNullOrEmpty(txttotal.Text) ? 0 : Convert.ToDecimal(txttotal.Text);
-        //        decimal discount = string.IsNullOrEmpty(txtdiscount.Text) ? 0 : Convert.ToDecimal(txtdiscount.Text);
-
-        //        decimal totalDebit = totalBeforeTax + totalTax;
-        //        decimal totalCredit = totalAfterTax + discount;
-        //        decimal diff = totalDebit - totalCredit;
-
-        //        db.excutData("INSERT INTO Tbl_Jornal (J_No, J_Date, J_Note, Sum_Credit, Sum_Debit, Acc_Balance) VALUES (" +
-        //                    kadno + ", N'" + dd + "', N'" + not + "', " + totalCredit + ", " + totalDebit + ", " + diff + ")", "");
-
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show("خطأ في day1: " + ex.Message, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        //    }
-        //}
-
-        //private void day2()
-        //{
-        //    try
-        //    {
-        //        decimal kadno = 0, accountabb = 0;
-        //        DataTable tblkad = new DataTable();
-        //        DataTable tblcountno_ = new DataTable();
-
-        //        // حساب المجاميع أولاً من المواد
-        //        حسابالمجاميعمنالمواد();
-
-        //        tblkad = db.readData("SELECT ISNULL(MAX(J_No), 0) FROM Tbl_Jornal", "");
-
-        //        if (tblkad.Rows.Count > 0 && tblkad.Rows[0][0] != DBNull.Value)
-        //        {
-        //            kadno = Convert.ToDecimal(tblkad.Rows[0][0]);
-        //        }
-        //        else
-        //        {
-        //            kadno = 1;
-        //        }
-
-        //        string not = "";
-        //        string paymentType = rdbcash.Checked ? rdbcash.Text : rdbagel.Text;
-        //        not = paymentType + " / " + "سند قيد" + " / " + Convert.ToString(txtId.Text);
-
-        //        // استخدام القيم المحسوبة حديثاً
-        //        decimal beforeTax = string.IsNullOrEmpty(txtbefortax.Text) ? 0 : Convert.ToDecimal(txtbefortax.Text);
-        //        decimal total = string.IsNullOrEmpty(txttotal.Text) ? 0 : Convert.ToDecimal(txttotal.Text);
-        //        decimal tax = string.IsNullOrEmpty(txt16.Text) ? 0 : Convert.ToDecimal(txt16.Text);
-        //        decimal discount = string.IsNullOrEmpty(txtdiscount.Text) ? 0 : Convert.ToDecimal(txtdiscount.Text);
-
-        //        // تحديث الجدول الرئيسي أولاً بالقيم الصحيحة
-        //        string updateJournalQuery = $@"
-        //    UPDATE Tbl_Jornal 
-        //    SET Sum_Debit = {beforeTax + tax},
-        //        Sum_Credit = {total + discount},
-        //        Acc_Balance = {(beforeTax + tax) - (total + discount)}
-        //    WHERE J_No = {kadno}";
-
-        //        db.excutData(updateJournalQuery, "");
-
-        //        if (rdbcash.Checked == true)
-        //        {
-        //            // المشتريات - مدين (مجموع جميع المواد قبل الضريبة)
-        //            if (beforeTax > 0)
-        //            {
-        //                tblcountno_ = db.readData("SELECT Acc_No FROM Tbl_Account WHERE Acc_Aname = N'المشتريات'", "");
-        //                if (tblcountno_.Rows.Count > 0)
-        //                {
-        //                    accountabb = Convert.ToDecimal(tblcountno_.Rows[0][0]);
-        //                    db.excutData("INSERT INTO Tbl_Jornal_Detailes (ID, Acc_No, Acc_Name, Acc_Debit, Acc_Credit, Acc_Note, J_No) VALUES (" +
-        //                                kadno + ", " + accountabb + ", N'المشتريات', " + beforeTax + ", 0, N'" + not + "', " + kadno + ")", "");
-        //                }
-        //            }
-
-        //            // مصاريف الضرائب الحكومية - مدين
-        //            if (tax > 0)
-        //            {
-        //                tblcountno_ = db.readData("SELECT Acc_No FROM Tbl_Account WHERE Acc_Aname = N'مصاريف الضرائب الحكومية'", "");
-        //                if (tblcountno_.Rows.Count > 0)
-        //                {
-        //                    accountabb = Convert.ToDecimal(tblcountno_.Rows[0][0]);
-        //                    db.excutData("INSERT INTO Tbl_Jornal_Detailes (ID, Acc_No, Acc_Name, Acc_Debit, Acc_Credit, Acc_Note, J_No) VALUES (" +
-        //                                kadno + ", " + accountabb + ", N'مصاريف الضرائب الحكومية', " + tax + ", 0, N'" + not + "', " + kadno + ")", "");
-        //                }
-        //            }
-
-        //            // الصناديق - دائن (المجموع النهائي)
-        //            if (total > 0)
-        //            {
-        //                tblcountno_ = db.readData("SELECT Acc_No FROM Tbl_Account WHERE Acc_Aname = N'الصناديق'", "");
-        //                if (tblcountno_.Rows.Count > 0)
-        //                {
-        //                    accountabb = Convert.ToDecimal(tblcountno_.Rows[0][0]);
-        //                    db.excutData("INSERT INTO Tbl_Jornal_Detailes (ID, Acc_No, Acc_Name, Acc_Debit, Acc_Credit, Acc_Note, J_No) VALUES (" +
-        //                                kadno + ", " + accountabb + ", N'الصناديق', 0, " + total + ", N'" + not + "', " + kadno + ")", "");
-        //                }
-        //            }
-
-        //            // حسم مكتسب - دائن
-        //            if (discount > 0)
-        //            {
-        //                tblcountno_ = db.readData("SELECT Acc_No FROM Tbl_Account WHERE Acc_Aname = N'حسم مكتسب'", "");
-        //                if (tblcountno_.Rows.Count > 0)
-        //                {
-        //                    accountabb = Convert.ToDecimal(tblcountno_.Rows[0][0]);
-        //                    db.excutData("INSERT INTO Tbl_Jornal_Detailes (ID, Acc_No, Acc_Name, Acc_Debit, Acc_Credit, Acc_Note, J_No) VALUES (" +
-        //                                kadno + ", " + accountabb + ", N'حسم مكتسب', 0, " + discount + ", N'" + not + "', " + kadno + ")", "");
-        //                }
-        //            }
-        //        }
-        //        else if (rdbagel.Checked == true)
-        //        {
-        //            // المشتريات - مدين (مجموع جميع المواد قبل الضريبة)
-        //            if (beforeTax > 0)
-        //            {
-        //                tblcountno_ = db.readData("SELECT Acc_No FROM Tbl_Account WHERE Acc_Aname = N'المشتريات'", "");
-        //                if (tblcountno_.Rows.Count > 0)
-        //                {
-        //                    accountabb = Convert.ToDecimal(tblcountno_.Rows[0][0]);
-        //                    db.excutData("INSERT INTO Tbl_Jornal_Detailes (ID, Acc_No, Acc_Name, Acc_Debit, Acc_Credit, Acc_Note, J_No) VALUES (" +
-        //                                kadno + ", " + accountabb + ", N'المشتريات', " + beforeTax + ", 0, N'" + not + "', " + kadno + ")", "");
-        //                }
-        //            }
-
-        //            // مصاريف الضرائب الحكومية - مدين
-        //            if (tax > 0)
-        //            {
-        //                tblcountno_ = db.readData("SELECT Acc_No FROM Tbl_Account WHERE Acc_Aname = N'مصاريف الضرائب الحكومية'", "");
-        //                if (tblcountno_.Rows.Count > 0)
-        //                {
-        //                    accountabb = Convert.ToDecimal(tblcountno_.Rows[0][0]);
-        //                    db.excutData("INSERT INTO Tbl_Jornal_Detailes (ID, Acc_No, Acc_Name, Acc_Debit, Acc_Credit, Acc_Note, J_No) VALUES (" +
-        //                                kadno + ", " + accountabb + ", N'مصاريف الضرائب الحكومية', " + tax + ", 0, N'" + not + "', " + kadno + ")", "");
-        //                }
-        //            }
-
-        //            // الموردون - دائن (المجموع النهائي)
-        //            if (total > 0)
-        //            {
-        //                tblcountno_ = db.readData("SELECT Acc_No FROM Tbl_Account WHERE Acc_Aname = N'الموردون'", "");
-        //                if (tblcountno_.Rows.Count > 0)
-        //                {
-        //                    accountabb = Convert.ToDecimal(tblcountno_.Rows[0][0]);
-        //                    db.excutData("INSERT INTO Tbl_Jornal_Detailes (ID, Acc_No, Acc_Name, Acc_Debit, Acc_Credit, Acc_Note, J_No) VALUES (" +
-        //                                kadno + ", " + accountabb + ", N'الموردون', 0, " + total + ", N'" + not + "', " + kadno + ")", "");
-        //                }
-        //            }
-
-        //            // حسم مكتسب - دائن
-        //            if (discount > 0)
-        //            {
-        //                tblcountno_ = db.readData("SELECT Acc_No FROM Tbl_Account WHERE Acc_Aname = N'حسم مكتسب'", "");
-        //                if (tblcountno_.Rows.Count > 0)
-        //                {
-        //                    accountabb = Convert.ToDecimal(tblcountno_.Rows[0][0]);
-        //                    db.excutData("INSERT INTO Tbl_Jornal_Detailes (ID, Acc_No, Acc_Name, Acc_Debit, Acc_Credit, Acc_Note, J_No) VALUES (" +
-        //                                kadno + ", " + accountabb + ", N'حسم مكتسب', 0, " + discount + ", N'" + not + "', " + kadno + ")", "");
-        //                }
-        //            }
-        //        }
-
-        //        // التحقق من التوازن النهائي
-        //        if (!تحققمنتوازنالسند(kadno))
-        //        {
-        //            MessageBox.Show("تنبيه: السند غير متوازن بعد الحفظ! يرجى المراجعة", "تحذير", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        //        }
-        //        else
-        //        {
-        //            MessageBox.Show("تم حفظ القيد المحاسبي بنجاح للسند رقم " + kadno, "تأكيد", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        //        }
-
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show("خطأ في day2: " + ex.Message, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        //    }
-        //}
+    
         private void day1()
         {
             try
@@ -779,264 +555,369 @@ namespace sales_buy
                 MessageBox.Show("خطأ في التصحيح: " + ex.Message, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        //private void payorder()
-        //{
-        //    DataTable tbluint = new DataTable();
-        //    tbluint.Clear();
-
-        //    DataTable tblqty = new DataTable();
-        //    tblqty.Clear();
-        //    if (dgvBuy.Rows.Count >= 1)
-        //    {
-        //        if (cbxmoard.Items.Count <= 0)
-        //        {
-        //            MessageBox.Show("من فضلك اختر مورد"); return;
-        //        }
-        //        if (cbxstore.Items.Count <= 0)
-        //        {
-        //            MessageBox.Show("من فضلك اختر مخزن"); return;
-        //        }
-        //        try
-        //        {
-        //            if (dgvBuy.Rows.Count >= 1)
-        //            {
-        //                Properties.Settings.Default.Total_Order = Convert.ToDecimal(txttotal.Text);
-        //                Properties.Settings.Default.Save();
-
-        //                frm_PayBuy frm = new frm_PayBuy();
-        //                frm.ShowDialog();
-        //            }
-        //            if (Properties.Settings.Default.checkbutton == true)
-        //            {
-
-
-        //                string d = dtpdate.Value.ToString("yyyy/MM/dd");
-        //                decimal pricebefortax = 0, taxvalue = 0, tax = 0, motgaire = 0, debit = 0, credit = 0, balance = 0, priceaftertax = 0, realqty = 0, totaltax = 0, totalbefortax = 0, magmoebefortax = 0, magmoetaxx = 0, magmoe = 0;
-        //                day1();
-
-        //                db.excutData("insert into Buy values(" + txtId.Text + ",N'" + d + "'," + cbxmoard.SelectedValue + ")", "");
-
-
-        //                string typeorder = "";
-        //                typeorder = "فاتورة مشتريات";
-
-        //                debit = Convert.ToDecimal(txttotal.Text);
-        //                balance = debit - credit;
-        //                credit = 0;
-        //                balance = 0;
-        //                if (rdbcash.Checked == true)
-        //                {
-        //                    credit = Convert.ToDecimal(txttotal.Text);
-        //                    db.excutData("insert into DEPARTMENT values(" + txtId.Text + ",N'" + typeorder + "'," + cbxmoard.SelectedValue + ",0,N'" + d + "'," + credit + "," + debit + "," + balance + ")", "");
-        //                }
-        //                else
-        //                {
-        //                   db.excutData("insert into DEPARTMENT values(" + txtId.Text + ",N'" + typeorder + "'," + cbxmoard.SelectedValue + ",0,N'" + d + "'," + credit + "," + debit + "," + balance + ")", "");
-
-        //                }
-        //                for (int i = 0; i <= dgvBuy.Rows.Count - 1; i++)
-        //                {
-        //                    taxvalue = Convert.ToDecimal(db.readData("select * from Products where Pro_ID=" + dgvBuy.Rows[i].Cells[0].Value + "", "").Rows[0][5]);
-        //                    magmoe = Convert.ToDecimal(dgvBuy.Rows[i].Cells[6].Value);
-        //                    motgaire = 1;
-        //                    pricebefortax = Math.Round(Convert.ToDecimal(dgvBuy.Rows[i].Cells[4].Value), 3, MidpointRounding.AwayFromZero) / (motgaire + (taxvalue / 100));
-        //                    tax = ((Math.Round(Convert.ToDecimal(dgvBuy.Rows[i].Cells[4].Value), 3, MidpointRounding.AwayFromZero)) - pricebefortax) * Convert.ToDecimal(dgvBuy.Rows[i].Cells[3].Value);
-
-        //                    totaltax = Math.Round(tax, 3, MidpointRounding.AwayFromZero);
-
-        //                    db.excutData("insert into Buy_Detalies (Order_ID,Sup_ID,Pro_ID,Date,Qty,User_Name,price,discount,total,Totalorder,tax_Value,[Price _Tax],Unit_Name,depid,J_no) values(" + txtId.Text + "," + cbxmoard.SelectedValue + "," + dgvBuy.Rows[i].Cells[0].Value + ",N'" + d + "'," + dgvBuy.Rows[i].Cells[3].Value + ",'123'," + pricebefortax + "," + dgvBuy.Rows[i].Cells[5].Value + "," + pricebefortax + "," + txttotal.Text + "," + tax + "," + dgvBuy.Rows[i].Cells[4].Value + ",N'" + dgvBuy.Rows[i].Cells[2].Value + "'," + txtdeorder.Text + "," + txtkad.Text + ")", "");
-        //                    realqty = Convert.ToDecimal(dgvBuy.Rows[i].Cells[3].Value);
-        //                    db.excutData("update Products set Qty=Qty+" + realqty + " where Pro_ID=" + dgvBuy.Rows[i].Cells[0].Value + "", "");
-
-        //                    totalbefortax = pricebefortax * Convert.ToDecimal(dgvBuy.Rows[i].Cells[3].Value);
-        //                    magmoebefortax = totalbefortax;
-        //                    magmoetaxx += tax;
-        //                    string buy = "";
-        //                    if (taxvalue == 16)
-        //                    {
-
-
-        //                        buy = "فاتورة مشتريات";
-        //                        db.excutData("insert into Taxes_Report (Order_Num,Order_Type,Order_Date,Cust_Name,Sup_Name,Total_Order,Total_Tax,Total_Aftertax,TaxNo)values(" + txtId.Text + ",N'" + buy + "',N'" + d + "',N'لا يوجد',N'" + cbxmoard.Text + "'," + magmoebefortax + "," + totaltax + "," + magmoe + "," + taxvalue + ")", "");
-
-
-        //                    }
-        //                    else if (taxvalue == 4)
-        //                    {
-        //                        buy = "4% مشتريات";
-        //                        db.excutData("insert into Taxes_Report (Order_Num,Order_Type,Order_Date,Cust_Name,Sup_Name,Total_Order,Total_Tax,Total_Aftertax,TaxNo)values(" + txtId.Text + ",N'" + buy + "',N'" + d + "',N'لا يوجد',N'" + cbxmoard.Text + "'," + magmoebefortax + "," + totaltax + "," + magmoe + "," + taxvalue + ")", "");
-
-
-        //                    }
-        //                    else if (taxvalue == 1)
-        //                    {
-        //                        buy = "4% مشتريات";
-        //                        db.excutData("insert into Taxes_Report (Order_Num,Order_Type,Order_Date,Cust_Name,Sup_Name,Total_Order,Total_Tax,Total_Aftertax,TaxNo)values(" + txtId.Text + ",N'" + buy + "',N'" + d + "',N'لا يوجد',N'" + cbxmoard.Text + "'," + magmoebefortax + "," + totaltax + "," + magmoe + "," + taxvalue + ")", "");
-
-
-        //                    }
-
-        //                    else if (taxvalue == 0)
-        //                    {
-        //                        buy = "مشتريات صفرية ";
-        //                        db.excutData("insert into Taxes_Report (Order_Num,Order_Type,Order_Date,Cust_Name,Sup_Name,Total_Order,Total_Tax,Total_Aftertax,TaxNo)values(" + txtId.Text + ",N'" + buy + "',N'" + d + "',N'لا يوجد',N'" + cbxmoard.Text + "'," + magmoebefortax + "," + totaltax + "," + magmoe + "," + taxvalue + ")", "");
-
-        //                    }
-        //                }
-
-
-
-
-
-
-        //                txtbefortax.Text = Math.Round(magmoebefortax,3).ToString();
-        //                txt16.Text = Math.Round(magmoetaxx, 3).ToString();
-        //                تصحيحالفرقالنهائي();
-        //                day1();
-        //                day2();
-        //            }
-        //            if (rdbcash.Checked == true)
-        //            {
-        //                kazna();
-        //            }
-
-        //            }
-        //        catch (Exception) { }
-        //        Print();
-        //        Autonumber();
-        //    }
-
-
-
-
 
         //}
 
+
+
+        //private void payorder()
+        //{
+        //    if (dgvBuy.Rows.Count < 1)
+        //        return;
+
+        //    if (cbxmoard.Items.Count <= 0)
+        //    {
+        //        MessageBox.Show("من فضلك اختر مورد");
+        //        return;
+        //    }
+
+        //    if (cbxstore.Items.Count <= 0)
+        //    {
+        //        MessageBox.Show("من فضلك اختر مخزن");
+        //        return;
+        //    }
+
+        //    try
+        //    {
+        //        // ================== فتح شاشة الدفع ==================
+        //        Properties.Settings.Default.Total_Order = ConvertToSixDecimal(txttotal.Text);
+        //        Properties.Settings.Default.Save();
+
+        //        frm_PayBuy frm = new frm_PayBuy();
+        //        frm.ShowDialog();
+
+        //        if (Properties.Settings.Default.checkbutton != true)
+        //            return;
+
+        //        // ================== بيانات أساسية ==================
+        //        string d = dtpdate.Value.ToString("yyyy/MM/dd");
+        //        day1();
+
+        //        // ================== إنشاء الفاتورة ==================
+        //        db.excutData(
+        //            "insert into Buy values(" + txtId.Text + ",N'" + d + "'," + cbxmoard.SelectedValue + ")", ""
+        //        );
+
+        //        string typeorder = "فاتورة مشتريات";
+
+        //        decimal debit = ConvertToSixDecimal(txttotal.Text);
+        //        decimal credit = 0;
+        //        decimal balance = 0;
+
+        //        if (rdbcash.Checked)
+        //        {
+        //            credit = debit;
+        //        }
+
+        //        db.excutData(
+        //            "insert into DEPARTMENT values(" +
+        //            txtId.Text + ",N'" + typeorder + "'," +
+        //            cbxmoard.SelectedValue + ",0,N'" + d + "'," +
+        //            credit + "," + debit + "," + balance + ")", ""
+        //        );
+
+        //        // ================== تفاصيل الفاتورة ==================
+        //        for (int i = 0; i < dgvBuy.Rows.Count; i++)
+        //        {
+        //            int proId = Convert.ToInt32(dgvBuy.Rows[i].Cells[0].Value);
+        //            decimal qty = ConvertToSixDecimal(dgvBuy.Rows[i].Cells[3].Value.ToString());
+        //            decimal priceWithTax = ConvertToSixDecimal(dgvBuy.Rows[i].Cells[4].Value.ToString());
+        //            decimal discount = ConvertToSixDecimal(dgvBuy.Rows[i].Cells[5].Value.ToString());
+
+        //            // نسبة الضريبة من جدول الأصناف
+        //            decimal taxRate = ConvertToSixDecimal(
+        //                db.readData("select Tax_Value from Products where Pro_ID=" + proId, "").Rows[0][0].ToString()
+        //            );
+
+        //            // الحسابات الصحيحة
+        //            decimal priceBeforeTax = CalculateWithPrecision(priceWithTax / (1 + (taxRate / 100)));
+        //            decimal totalBeforeTax = CalculateWithPrecision(priceBeforeTax * qty);
+        //            decimal totalTax = CalculateWithPrecision((priceWithTax - priceBeforeTax) * qty);
+
+        //            // إدخال التفاصيل
+        //            db.excutData(
+        //                "insert into Buy_Detalies " +
+        //                "(Order_ID,Sup_ID,Pro_ID,Date,Qty,User_Name,price,discount,total,Totalorder," +
+        //                "tax_Value,[Price _Tax],Unit_Name,depid,J_no) values(" +
+        //                txtId.Text + "," +
+        //                cbxmoard.SelectedValue + "," +
+        //                proId + "," +
+        //                "N'" + d + "'," +
+        //                qty + "," +
+        //                "'123'," +
+        //                priceBeforeTax + "," +
+        //                discount + "," +
+        //                totalBeforeTax + "," +
+        //                txttotal.Text + "," +
+        //                totalTax + "," +
+        //                priceWithTax + "," +
+        //                "N'" + dgvBuy.Rows[i].Cells[2].Value + "'," +
+        //                txtdeorder.Text + "," +
+        //                txtkad.Text +
+        //                ")", ""
+        //            );
+
+        //            // تحديث المخزون
+        //            db.excutData(
+        //                "update Products set Qty = Qty + " + qty + " where Pro_ID = " + proId, ""
+        //            );
+
+        //            // تقرير الضريبة
+        //            string buyType =
+        //                taxRate == 16 ? "فاتورة مشتريات" :
+        //                taxRate == 4 ? "4% مشتريات" :
+        //                taxRate == 1 ? "1% مشتريات" :
+        //                "مشتريات صفرية";
+
+        //            db.excutData(
+        //                "insert into Taxes_Report " +
+        //                "(Order_Num,Order_Type,Order_Date,Cust_Name,Sup_Name,Total_Order,Total_Tax,Total_Aftertax,TaxNo) values(" +
+        //                txtId.Text + "," +
+        //                "N'" + buyType + "'," +
+        //                "N'" + d + "'," +
+        //                "N'لا يوجد'," +
+        //                "N'" + cbxmoard.Text + "'," +
+        //                totalBeforeTax + "," +
+        //                totalTax + "," +
+        //                (totalBeforeTax + totalTax) + "," +
+        //                taxRate +
+        //                ")", ""
+        //            );
+        //        }
+
+        //        // ================== تحديث الواجهة ==================
+        //        day2();
+        //        txtbefortax.Text = FormatDecimal(ConvertToSixDecimal(txttotal.Text) - ConvertToSixDecimal(txt16.Text));
+        //        تصحيحالفرقالنهائي();
+
+        //        if (rdbcash.Checked)
+        //            kazna();
+
+        //        Print();
+        //        Autonumber();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show("خطأ في حفظ الفاتورة: " + ex.Message);
+        //    }
+        //}
         private void payorder()
         {
-            DataTable tbluint = new DataTable();
-            tbluint.Clear();
+            if (dgvBuy.Rows.Count < 1)
+                return;
 
-            DataTable tblqty = new DataTable();
-            tblqty.Clear();
-
-            if (dgvBuy.Rows.Count >= 1)
+            if (cbxmoard.Items.Count <= 0)
             {
-                if (cbxmoard.Items.Count <= 0)
-                {
-                    MessageBox.Show("من فضلك اختر مورد"); return;
-                }
-                if (cbxstore.Items.Count <= 0)
-                {
-                    MessageBox.Show("من فضلك اختر مخزن"); return;
-                }
+                MessageBox.Show("من فضلك اختر مورد");
+                return;
+            }
+
+            if (cbxstore.Items.Count <= 0)
+            {
+                MessageBox.Show("من فضلك اختر مخزن");
+                return;
+            }
+
+            Properties.Settings.Default.Total_Order = ConvertToSixDecimal(txttotal.Text);
+            Properties.Settings.Default.Save();
+
+            frm_PayBuy frm = new frm_PayBuy();
+            frm.ShowDialog();
+
+            if (Properties.Settings.Default.checkbutton != true)
+                return;
+
+            string d = dtpdate.Value.ToString("yyyy/MM/dd");
+
+            using (SqlConnection con = new SqlConnection(db.ConnectionString))
+            {
+                con.Open();
+                SqlTransaction trans = con.BeginTransaction();
 
                 try
                 {
-                    if (dgvBuy.Rows.Count >= 1)
-                    {
-                        Properties.Settings.Default.Total_Order = ConvertToSixDecimal(txttotal.Text);
-                        Properties.Settings.Default.Save();
+                    // ================== Buy ==================
+                    db.ExecuteSafe(
+                        "INSERT INTO Buy VALUES (@OrderID,@Date,@SupID)",
+                        new List<SqlParameter>
+                        {
+                    new SqlParameter("@OrderID", txtId.Text),
+                    new SqlParameter("@Date", d),
+                    new SqlParameter("@SupID", cbxmoard.SelectedValue)
+                        },
+                        con, trans
+                    );
 
-                        frm_PayBuy frm = new frm_PayBuy();
-                        frm.ShowDialog();
+                    // ================== DEPARTMENT ==================
+                    decimal debit = ConvertToSixDecimal(txttotal.Text);
+                    decimal credit = rdbcash.Checked ? debit : 0m;
+                    decimal balance = 0m;
+
+                    db.ExecuteSafe(
+                        @"INSERT INTO DEPARTMENT 
+                  VALUES (@OrderID,N'فاتورة مشتريات',@SupID,0,@Date,@Credit,@Debit,@Balance)",
+                        new List<SqlParameter>
+                        {
+                    new SqlParameter("@OrderID", txtId.Text),
+                    new SqlParameter("@SupID", cbxmoard.SelectedValue),
+                    new SqlParameter("@Date", d),
+                    new SqlParameter("@Credit", credit),
+                    new SqlParameter("@Debit", debit),
+                    new SqlParameter("@Balance", balance)
+                        },
+                        con, trans
+                    );
+
+                    // ================== تحميل نسب الضريبة مرة واحدة ==================
+                    DataTable dtTax = db.ReadDataSafe(
+                        "SELECT Pro_ID, Tax_Value FROM Products",
+                        new List<SqlParameter>(),
+                        con, trans
+                    );
+
+                    // ===== تجميع الضريبة حسب النسبة =====
+                    Dictionary<decimal, (decimal beforeTax, decimal tax)> taxSummary
+                        = new Dictionary<decimal, (decimal, decimal)>();
+
+                    // ================== Buy_Detalies ==================
+                    for (int i = 0; i < dgvBuy.Rows.Count; i++)
+                    {
+                        int proId = Convert.ToInt32(dgvBuy.Rows[i].Cells[0].Value);
+                        decimal qty = ConvertToSixDecimal(dgvBuy.Rows[i].Cells[3].Value.ToString());
+                        decimal priceWithTax = ConvertToSixDecimal(dgvBuy.Rows[i].Cells[4].Value.ToString());
+                        decimal discount = ConvertToSixDecimal(dgvBuy.Rows[i].Cells[5].Value.ToString());
+
+                        decimal taxRate = ConvertToSixDecimal(
+                            dtTax.Select("Pro_ID=" + proId)[0]["Tax_Value"].ToString()
+                        );
+
+                        decimal priceBeforeTax = Math.Round(
+                            priceWithTax / (1 + (taxRate / 100m)),
+                            6,
+                            MidpointRounding.AwayFromZero
+                        );
+
+                        decimal totalBeforeTax = Math.Round(
+                            priceBeforeTax * qty,
+                            6,
+                            MidpointRounding.AwayFromZero
+                        );
+
+                        decimal totalTax = Math.Round(
+                            (priceWithTax - priceBeforeTax) * qty,
+                            6,
+                            MidpointRounding.AwayFromZero
+                        );
+
+                        // تجميع حسب نسبة الضريبة
+                        if (!taxSummary.ContainsKey(taxRate))
+                            taxSummary[taxRate] = (0, 0);
+
+                        taxSummary[taxRate] = (
+                            taxSummary[taxRate].beforeTax + totalBeforeTax,
+                            taxSummary[taxRate].tax + totalTax
+                        );
+
+                        // ---------- Buy_Detalies ----------
+                        db.ExecuteSafe(
+                            @"INSERT INTO Buy_Detalies
+                      (Order_ID,Sup_ID,Pro_ID,Date,Qty,User_Name,price,discount,total,Totalorder,
+                       tax_Value,[Price _Tax],Unit_Name,depid,J_no)
+                      VALUES
+                      (@OrderID,@SupID,@ProID,@Date,@Qty,@User,@Price,@Discount,@Total,@TotalOrder,
+                       @Tax,@PriceTax,@Unit,@Dep,@Jno)",
+                            new List<SqlParameter>
+                            {
+                        new SqlParameter("@OrderID", txtId.Text),
+                        new SqlParameter("@SupID", cbxmoard.SelectedValue),
+                        new SqlParameter("@ProID", proId),
+                        new SqlParameter("@Date", d),
+                        new SqlParameter("@Qty", qty),
+                        new SqlParameter("@User", "123"),
+                        new SqlParameter("@Price", priceBeforeTax),
+                        new SqlParameter("@Discount", discount),
+                        new SqlParameter("@Total", totalBeforeTax),
+                        new SqlParameter("@TotalOrder", ConvertToSixDecimal(txttotal.Text)),
+                        new SqlParameter("@Tax", totalTax),
+                        new SqlParameter("@PriceTax", priceWithTax),
+                        new SqlParameter("@Unit", dgvBuy.Rows[i].Cells[2].Value.ToString()),
+                        new SqlParameter("@Dep", txtdeorder.Text),
+                        new SqlParameter("@Jno", txtkad.Text)
+                            },
+                            con, trans
+                        );
+
+                        // ---------- Update Products ----------
+                        db.ExecuteSafe(
+                            "UPDATE Products SET Qty = Qty + @Qty WHERE Pro_ID = @ProID",
+                            new List<SqlParameter>
+                            {
+                        new SqlParameter("@Qty", qty),
+                        new SqlParameter("@ProID", proId)
+                            },
+                            con, trans
+                        );
                     }
 
-                    if (Properties.Settings.Default.checkbutton == true)
+                    // ================== Taxes_Report (حسب نسبة الضريبة) ==================
+                    foreach (var item in taxSummary)
                     {
-                        string d = dtpdate.Value.ToString("yyyy/MM/dd");
-                        decimal pricebefortax = 0, taxvalue = 0, tax = 0, motgaire = 0, debit = 0, credit = 0, balance = 0, priceaftertax = 0, realqty = 0, totaltax = 0, totalbefortax = 0, magmoebefortax = 0, magmoetaxx = 0, magmoe = 0;
-                        day1();
+                        decimal rate = item.Key;
+                        decimal beforeTax = item.Value.beforeTax;
+                        decimal tax = item.Value.tax;
 
-                        db.excutData("insert into Buy values(" + txtId.Text + ",N'" + d + "'," + cbxmoard.SelectedValue + ")", "");
+                        string buyType =
+                            rate == 16 ? "فاتورة مشتريات" :
+                            rate == 4 ? "4% مشتريات" :
+                            rate == 1 ? "1% مشتريات" :
+                            "مشتريات صفرية";
 
-                        string typeorder = "";
-                        typeorder = "فاتورة مشتريات";
-
-                        debit = ConvertToSixDecimal(txttotal.Text);
-                        balance = debit - credit;
-                        credit = 0;
-                        balance = 0;
-
-                        if (rdbcash.Checked == true)
-                        {
-                            credit = ConvertToSixDecimal(txttotal.Text);
-                            db.excutData("insert into DEPARTMENT values(" + txtId.Text + ",N'" + typeorder + "'," + cbxmoard.SelectedValue + ",0,N'" + d + "'," + credit + "," + debit + "," + balance + ")", "");
-                        }
-                        else
-                        {
-                            db.excutData("insert into DEPARTMENT values(" + txtId.Text + ",N'" + typeorder + "'," + cbxmoard.SelectedValue + ",0,N'" + d + "'," + credit + "," + debit + "," + balance + ")", "");
-                        }
-
-                        for (int i = 0; i <= dgvBuy.Rows.Count - 1; i++)
-                        {
-                            // ✅ استخدام الدوال الموحدة في الحسابات
-                            //taxvalue = ConvertToSixDecimal(db.readData("select * from Products where Pro_ID=" + dgvBuy.Rows[i].Cells[0].Value + "", "").Rows[0][5]);
-                            taxvalue = ConvertToSixDecimal(db.readData("select * from Products where Pro_ID=" + dgvBuy.Rows[i].Cells[0].Value + "", "").Rows[0][5].ToString());
-                            magmoe = ConvertToSixDecimal(dgvBuy.Rows[i].Cells[6].Value?.ToString() ?? "0");
-                            motgaire = 1;
-
-                            // ✅ الحسابات الدقيقة
-                            decimal itemPrice = ConvertToSixDecimal(dgvBuy.Rows[i].Cells[4].Value?.ToString() ?? "0");
-                            pricebefortax = CalculateWithPrecision(itemPrice / (motgaire + (taxvalue / 100)));
-                            tax = CalculateWithPrecision((itemPrice - pricebefortax) * ConvertToSixDecimal(dgvBuy.Rows[i].Cells[3].Value?.ToString() ?? "0"));
-
-                            totaltax = CalculateWithPrecision(tax);
-
-                            db.excutData("insert into Buy_Detalies (Order_ID,Sup_ID,Pro_ID,Date,Qty,User_Name,price,discount,total,Totalorder,tax_Value,[Price _Tax],Unit_Name,depid,J_no) values(" + txtId.Text + "," + cbxmoard.SelectedValue + "," + dgvBuy.Rows[i].Cells[0].Value + ",N'" + d + "'," + dgvBuy.Rows[i].Cells[3].Value + ",'123'," + pricebefortax + "," + dgvBuy.Rows[i].Cells[5].Value + "," + pricebefortax + "," + txttotal.Text + "," + tax + "," + dgvBuy.Rows[i].Cells[4].Value + ",N'" + dgvBuy.Rows[i].Cells[2].Value + "'," + txtdeorder.Text + "," + txtkad.Text + ")", "");
-
-                            realqty = ConvertToSixDecimal(dgvBuy.Rows[i].Cells[3].Value?.ToString() ?? "0");
-                            db.excutData("update Products set Qty=Qty+" + realqty + " where Pro_ID=" + dgvBuy.Rows[i].Cells[0].Value + "", "");
-
-                            totalbefortax = CalculateWithPrecision(pricebefortax * realqty);
-                            magmoebefortax += totalbefortax;
-                            magmoetaxx += tax;
-
-                            string buy = "";
-                            if (taxvalue == 16)
+                        db.ExecuteSafe(
+                            @"INSERT INTO Taxes_Report
+                      (Order_Num,Order_Type,Order_Date,Cust_Name,Sup_Name,
+                       Total_Order,Total_Tax,Total_Aftertax,TaxNo)
+                      VALUES
+                      (@OrderID,@Type,@Date,N'لا يوجد',@SupName,
+                       @BeforeTax,@Tax,@AfterTax,@TaxNo)",
+                            new List<SqlParameter>
                             {
-                                buy = "فاتورة مشتريات";
-                                db.excutData("insert into Taxes_Report (Order_Num,Order_Type,Order_Date,Cust_Name,Sup_Name,Total_Order,Total_Tax,Total_Aftertax,TaxNo)values(" + txtId.Text + ",N'" + buy + "',N'" + d + "',N'لا يوجد',N'" + cbxmoard.Text + "'," + magmoebefortax + "," + totaltax + "," + magmoe + "," + taxvalue + ")", "");
-                            }
-                            else if (taxvalue == 4)
-                            {
-                                buy = "4% مشتريات";
-                                db.excutData("insert into Taxes_Report (Order_Num,Order_Type,Order_Date,Cust_Name,Sup_Name,Total_Order,Total_Tax,Total_Aftertax,TaxNo)values(" + txtId.Text + ",N'" + buy + "',N'" + d + "',N'لا يوجد',N'" + cbxmoard.Text + "'," + magmoebefortax + "," + totaltax + "," + magmoe + "," + taxvalue + ")", "");
-                            }
-                            else if (taxvalue == 1)
-                            {
-                                buy = "1% مشتريات";
-                                db.excutData("insert into Taxes_Report (Order_Num,Order_Type,Order_Date,Cust_Name,Sup_Name,Total_Order,Total_Tax,Total_Aftertax,TaxNo)values(" + txtId.Text + ",N'" + buy + "',N'" + d + "',N'لا يوجد',N'" + cbxmoard.Text + "'," + magmoebefortax + "," + totaltax + "," + magmoe + "," + taxvalue + ")", "");
-                            }
-                            else if (taxvalue == 0)
-                            {
-                                buy = "مشتريات صفرية ";
-                                db.excutData("insert into Taxes_Report (Order_Num,Order_Type,Order_Date,Cust_Name,Sup_Name,Total_Order,Total_Tax,Total_Aftertax,TaxNo)values(" + txtId.Text + ",N'" + buy + "',N'" + d + "',N'لا يوجد',N'" + cbxmoard.Text + "'," + magmoebefortax + "," + totaltax + "," + magmoe + "," + taxvalue + ")", "");
-                            }
-                        }
-
-                        // ✅ استخدام الدوال الموحدة للتحديث
-                        txtbefortax.Text = FormatDecimal(magmoebefortax);
-                        txt16.Text = FormatDecimal(magmoetaxx);
-                        تصحيحالفرقالنهائي();
-                        day1();
-                        day2();
+                        new SqlParameter("@OrderID", txtId.Text),
+                        new SqlParameter("@Type", buyType),
+                        new SqlParameter("@Date", d),
+                        new SqlParameter("@SupName", cbxmoard.Text),
+                        new SqlParameter("@BeforeTax", beforeTax),
+                        new SqlParameter("@Tax", tax),
+                        new SqlParameter("@AfterTax", beforeTax + tax),
+                        new SqlParameter("@TaxNo", rate)
+                            },
+                            con, trans
+                        );
                     }
 
-                    if (rdbcash.Checked == true)
-                    {
-                        kazna();
-                    }
+                    trans.Commit();
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"خطأ في حفظ الفاتورة: {ex.Message}");
+                    trans.Rollback();
+                    MessageBox.Show("تم التراجع عن العملية بالكامل\n" + ex.Message);
+                    return;
                 }
-
-                Print();
-                Autonumber();
             }
+
+            // ================== UI ==================
+            day2();
+            txtbefortax.Text = FormatDecimal(
+                ConvertToSixDecimal(txttotal.Text) - ConvertToSixDecimal(txt16.Text)
+            );
+            تصحيحالفرقالنهائي();
+
+            if (rdbcash.Checked)
+                kazna();
+
+            Print();
+            Autonumber();
         }
+
 
         private void UpdatQty()
         {
@@ -1238,9 +1119,7 @@ namespace sales_buy
                 decimal taxAmount = Math.Round(totalBeforeTax * (taxValue / 100m), 6);
                 decimal totalAfterTax = Math.Round(totalBeforeTax + taxAmount, 6);
 
-                //dgvBuy.Rows[rowIndex].Cells[5].Value = Math.Round(totalBeforeTax, 3);
-                //dgvBuy.Rows[rowIndex].Cells[6].Value = Math.Round(totalAfterTax, 3);
-                //dgvBuy.Rows[rowIndex].Cells[7].Value = Math.Round(taxAmount, 3)* qty;
+              
                 dgvBuy.Rows[rowIndex].Cells[5].Value = Math.Round(totalBeforeTax, 3);
                 dgvBuy.Rows[rowIndex].Cells[6].Value = Math.Round(totalAfterTax, 3);
 

@@ -8,6 +8,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DevExpress.XtraEditors;
+using System.Data.SqlClient;
 
 namespace sales_buy
 {
@@ -116,13 +117,25 @@ namespace sales_buy
         FROM [dbo].[Buy_Detalies]
         INNER JOIN Kolhom ON Buy_Detalies.Sup_ID = Kolhom.Kol_ID
         INNER JOIN Products ON Buy_Detalies.Pro_ID = Products.Pro_ID
-        WHERE [Date] >= '2023-01-01' AND [Date] <= '2023-12-31'";
+        
+         WHERE[Date] >= @fromDate AND[Date] <= @toDate";
+        var prms = new List<SqlParameter>
+{
+    new SqlParameter("@fromDate", SqlDbType.Date)
+    {
+        Value = new DateTime(2023, 1, 1)
+    },
+    new SqlParameter("@toDate", SqlDbType.Date)
+    {
+        Value = new DateTime(2023, 12, 31)
+    }
+};
 
                 // جلب البيانات
                 var sw = new System.Diagnostics.Stopwatch();
                 sw.Start();
 
-                tbl = db.readData(query, "");
+                tbl = db.ReadDataSafe(query, prms);
                 dgv16.DataSource = tbl;
 
                 sw.Stop();
@@ -259,10 +272,47 @@ namespace sales_buy
             string date2;
             date1 = dtpangel.Value.ToString("yyyy/MM/dd");
             date2 = dtpto.Value.ToString("yyyy/MM/dd");
-            tbl.Clear();
-            tbl = db.readData("SELECT [Order_ID]as'رقم الفاتورة',Kolhom.Kol_Name as'اسم المورد',Products.Pro_Name as'الصنف',[Date]as'التاريخ',[Buy_Detalies].[Qty]as'الكمية',[Unit_Name]as'الوحدة',[price]as'السعر',[Buy_Detalies].[tax_Value]as'الضريبة',[Price _Tax]as'السعر بعد الضريبة',[total]as'المجموع'FROM [dbo].[Buy_Detalies],Kolhom ,Products where Buy_Detalies.Pro_ID =Products.Pro_ID and Buy_Detalies.Sup_ID=Kolhom.Kol_ID and Products.Pro_Name=N'" + txtbarcod.Text + "'and  convert(date,Date, 111)between '" + date1 + "' and '" + date2 + "' ", "");
-            dgv16.DataSource = tbl;
+            //tbl.Clear();
+            //tbl = db.readData("SELECT [Order_ID]as'رقم الفاتورة',Kolhom.Kol_Name as'اسم المورد',Products.Pro_Name as'الصنف',[Date]as'التاريخ',[Buy_Detalies].[Qty]as'الكمية',[Unit_Name]as'الوحدة',[price]as'السعر',[Buy_Detalies].[tax_Value]as'الضريبة',[Price _Tax]as'السعر بعد الضريبة',[total]as'المجموع'FROM [dbo].[Buy_Detalies],Kolhom ,Products where Buy_Detalies.Pro_ID =Products.Pro_ID and Buy_Detalies.Sup_ID=Kolhom.Kol_ID and Products.Pro_Name=N'" + txtbarcod.Text + "'and  convert(date,Date, 111)between '" + date1 + "' and '" + date2 + "' ", "");
+            //dgv16.DataSource = tbl;
+            string query = @"
+SELECT 
+    d.Order_ID       AS N'رقم الفاتورة',
+    k.Kol_Name       AS N'اسم المورد',
+    p.Pro_Name       AS N'الصنف',
+    d.[Date]         AS N'التاريخ',
+    d.Qty            AS N'الكمية',
+    d.Unit_Name      AS N'الوحدة',
+    d.price          AS N'السعر',
+    d.tax_Value      AS N'الضريبة',
+    d.[Price _Tax]   AS N'السعر بعد الضريبة',
+    d.total          AS N'المجموع'
+FROM Buy_Detalies d
+INNER JOIN Products p ON d.Pro_ID = p.Pro_ID
+INNER JOIN Kolhom  k ON d.Sup_ID = k.Kol_ID
+WHERE p.Pro_Name = @proName
+  AND d.[Date] >= @fromDate
+  AND d.[Date] <= @toDate";
 
+            var prms = new List<SqlParameter>
+{
+    new SqlParameter("@proName", SqlDbType.NVarChar, 250)
+    {
+        Value = txtbarcod.Text.Trim()
+    },
+    new SqlParameter("@fromDate", SqlDbType.Date)
+    {
+        Value = Convert.ToDateTime(date1)
+        // أو dtpFrom.Value.Date
+    },
+    new SqlParameter("@toDate", SqlDbType.Date)
+    {
+        Value = Convert.ToDateTime(date2)
+        // أو dtpTo.Value.Date
+    }
+};
+            tbl = db.ReadDataSafe(query, prms);
+            dgv16.DataSource = tbl;
 
             if (dgv16.Columns.Count > 0)
             {
@@ -308,8 +358,46 @@ namespace sales_buy
             date2 = dtpto.Value.ToString("yyyy-MM-dd");
             tbl.Clear();
 
-            tbl = db.readData("SELECT [Order_ID]as'رقم الفاتورة',Products.Pro_Name as'الصنف',[Date]as'التاريخ',[Buy_Detalies].[Qty]as'الكمية',[Unit_Name]as'الوحدة',[price]as'السعر',[Buy_Detalies].[tax_Value]as'الضريبة',[Price _Tax]as'السعر بعد الضريبة',[total]as'المجموع',[Totalorder]as'الاجمالي' FROM [dbo].[Buy_Detalies],Kolhom ,Products where Buy_Detalies.Pro_ID =Products.Pro_ID and Buy_Detalies.Sup_ID=Kolhom.Kol_ID and Kolhom.Kol_Name=N'" + cbxsup.Text + "'and  convert(date,Date, 111 )between '" + date1 + "' and '" + date2 + "' ", "");
+            //tbl = db.readData("SELECT [Order_ID]as'رقم الفاتورة',Products.Pro_Name as'الصنف',[Date]as'التاريخ',[Buy_Detalies].[Qty]as'الكمية',[Unit_Name]as'الوحدة',[price]as'السعر',[Buy_Detalies].[tax_Value]as'الضريبة',[Price _Tax]as'السعر بعد الضريبة',[total]as'المجموع',[Totalorder]as'الاجمالي' FROM [dbo].[Buy_Detalies],Kolhom ,Products where Buy_Detalies.Pro_ID =Products.Pro_ID and Buy_Detalies.Sup_ID=Kolhom.Kol_ID and Kolhom.Kol_Name=N'" + cbxsup.Text + "'and  convert(date,Date, 111 )between '" + date1 + "' and '" + date2 + "' ", "");
+            //dgv16.DataSource = tbl;
+            string query = @"
+SELECT
+    d.Order_ID        AS N'رقم الفاتورة',
+    p.Pro_Name        AS N'الصنف',
+    d.[Date]          AS N'التاريخ',
+    d.Qty             AS N'الكمية',
+    d.Unit_Name       AS N'الوحدة',
+    d.price           AS N'السعر',
+    d.tax_Value       AS N'الضريبة',
+    d.[Price _Tax]    AS N'السعر بعد الضريبة',
+    d.total           AS N'المجموع',
+    d.Totalorder      AS N'الاجمالي'
+FROM [dbo].[Buy_Detalies] d
+INNER JOIN Kolhom   k ON d.Sup_ID = k.Kol_ID
+INNER JOIN Products p ON d.Pro_ID = p.Pro_ID
+WHERE k.Kol_Name = @supName
+  AND d.[Date] >= @fromDate
+  AND d.[Date] <= @toDate";
+
+            var prms = new List<SqlParameter>
+{
+    new SqlParameter("@supName", SqlDbType.NVarChar, 250)
+    {
+        Value = cbxsup.Text.Trim()
+    },
+    new SqlParameter("@fromDate", SqlDbType.Date)
+    {
+        Value = dtpangel.Value.Date
+    },
+    new SqlParameter("@toDate", SqlDbType.Date)
+    {
+        Value = dtpto.Value.Date
+    }
+};
+
+            tbl = db.ReadDataSafe(query, prms);
             dgv16.DataSource = tbl;
+
 
             if (tbl.Rows.Count > 0)
             {

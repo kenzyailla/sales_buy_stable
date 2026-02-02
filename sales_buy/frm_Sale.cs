@@ -829,27 +829,29 @@ namespace sales_buy
 
                     // ================== DEPARTMENT ==================
                     decimal totalOrder = ConvertToSixDecimal(txttotal.Text);
-                    decimal debit = (rdbcash.Checked) ? totalOrder : 0m;
-                    decimal credit = totalOrder;
+
+                    decimal debit = totalOrder; // العميل مدين
+                    decimal credit = 0m;
                     decimal balance = debit - credit;
 
                     db.ExecuteSafe(
                         @"INSERT INTO DEPARTMENT
-                  (order_id, order_type, sup_id, cust_id, DATE, credit, debit, balance)
-                  VALUES
-                  (@OrderID,@Type,0,@CustID,@Date,@Credit,@Debit,@Balance)",
+      (order_id, order_type, sup_id, cust_id, DATE, credit, debit, balance)
+      VALUES
+      (@OrderID,@Type,0,@CustID,@Date,@Credit,@Debit,@Balance)",
                         new List<SqlParameter>
                         {
-                    new SqlParameter("@OrderID", txtId.Text),
-                    new SqlParameter("@Type", typeorder),
-                    new SqlParameter("@CustID", cbxmoard.SelectedValue),
-                    new SqlParameter("@Date", d),
-                    new SqlParameter("@Credit", credit),
-                    new SqlParameter("@Debit", debit),
-                    new SqlParameter("@Balance", balance)
+        new SqlParameter("@OrderID", txtId.Text),
+        new SqlParameter("@Type", typeorder),
+        new SqlParameter("@CustID", cbxmoard.SelectedValue),
+        new SqlParameter("@Date", d),
+        new SqlParameter("@Credit", credit),
+        new SqlParameter("@Debit", debit),
+        new SqlParameter("@Balance", balance)
                         },
                         con, trans
                     );
+
 
                     // ================== تجميع الضرائب حسب النسبة ==================
                     Dictionary<decimal, (decimal beforeTax, decimal tax)> taxSummary
@@ -1160,34 +1162,7 @@ namespace sales_buy
                     dgvSale.Rows[rowindex].Cells[8].Value = taxTotal.ToString("0.000");
                 }
 
-                //// تحديث الإجماليات
-                //decimal totalBeforeSum = 0;
-                //decimal totalDiscountSum = 0;
-                //decimal totalWithTaxSum = 0;
-                //decimal totalTaxSum = 0;
-
-                //for (int row = 0; row < dgvSale.Rows.Count; row++)
-                //{
-                //    decimal rowQty = Convert.ToDecimal(dgvSale.Rows[row].Cells[3].Value);
-                //    decimal rowPriceBeforeTax = Convert.ToDecimal(dgvSale.Rows[row].Cells[4].Value);
-                //    decimal rowDiscount = Convert.ToDecimal(dgvSale.Rows[row].Cells[5].Value);
-                //    decimal rowTaxRate = Convert.ToDecimal(dgvSale.Rows[row].Cells[7].Value);
-
-                //    decimal rowTotalBeforeTax = (rowPriceBeforeTax - rowDiscount) * rowQty;
-                //    decimal rowTaxTotal = Math.Round(rowPriceBeforeTax * rowTaxRate / 100 * rowQty, 3);
-                //    decimal rowTotalWithTax = rowTotalBeforeTax + rowTaxTotal;
-
-                //    totalBeforeSum += rowTotalBeforeTax;
-                //    totalDiscountSum += rowDiscount * rowQty;
-
-                //    totalTaxSum += rowTaxTotal;
-                //    totalWithTaxSum += rowTotalWithTax;
-                //}
-
-                //txttotalbefore.Text = totalBeforeSum.ToString("0.000");
-                //txtsumtax.Text = totalTaxSum.ToString("0.000");
-                //txttotal.Text = totalWithTaxSum.ToString("0.000");
-                // تحديث الإجماليات
+            
                 decimal totalBeforeSum = 0m;
                 decimal totalDiscountSum = 0m;
                 decimal totalWithTaxSum = 0m;
@@ -1237,7 +1212,7 @@ namespace sales_buy
                 MessageBox.Show("حدث خطأ أثناء إضافة الصنف: " + ex.Message);
             }
 
-            //txtbarcod.Clear();
+          
 
 
         }
